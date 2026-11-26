@@ -1,42 +1,38 @@
 (() => {
+  'use strict';
+
+  // Coordonnées des numéros imprimés, exprimées en % de l’affiche entière.
   const points = [
-    [1,50.9,47.7],[2,46.0,45.7],[3,49.7,46.1],[4,42.8,44.2],[5,61.7,42.0],
-    [6,64.8,46.1],[7,65.9,45.4],[8,61.9,49.9],[9,52.9,52.9],[10,48.6,51.8],
-    [11,39.5,48.7],[12,33.0,46.8],[13,44.7,54.1],[14,51.0,57.9],[15,54.0,60.0],
-    [16,57.3,62.0],[17,57.7,66.7],[18,54.9,69.1],[19,62.8,58.0],[20,71.8,27.2],
-    [21,91.3,43.5],[22,91.4,49.3],[23,91.4,55.9],[24,91.4,62.5],[25,71.8,19.9]
+    [1,52.0,39.6],[2,45.7,35.9],[3,49.9,35.9],[4,42.8,34.4],[5,61.7,31.4],
+    [6,68.5,35.6],[7,65.9,35.6],[8,61.6,43.1],[9,53.0,43.4],[10,48.7,42.3],
+    [11,39.8,38.7],[12,32.7,36.8],[13,45.0,45.1],[14,50.9,48.4],[15,53.9,50.3],
+    [16,57.3,52.0],[17,57.7,56.4],[18,54.7,58.7],[19,62.9,48.4],[20,72.1,22.4],
+    [21,91.3,34.2],[22,91.3,39.4],[23,91.3,45.4],[24,91.3,51.6],[25,71.9,19.4]
   ];
+
   const style = document.createElement('style');
-  style.textContent = `#map.village-map-25{max-width:none;width:100%;margin:0 auto}#map.village-map-25>img{display:block;width:100%;height:auto;border-radius:8px}#map.village-map-25 .pin25{z-index:5;width:clamp(22px,3.5vw,32px);height:clamp(22px,3.5vw,32px);font-size:clamp(10px,1.6vw,14px);font-weight:800;color:#fff;border:2px solid #fff;box-shadow:0 1px 5px #0009}#map.village-map-25 .pin25.red{background:#d92727;color:#fff;border-color:#fff}#map.village-map-25 .pin25.blue{background:#1649db;color:#fff;border-color:#fff}#map.village-map-25 .pin25[aria-current=true]{background:#d92727;outline:2px solid #fff;z-index:6}@media(max-width:740px){#map.village-map-25 .pin25{width:23px;height:23px;font-size:10px}}`;
+  style.textContent = `#map.village-map-25{position:relative;max-width:none;width:100%;margin:0 auto}#map.village-map-25>img{display:block;width:100%;height:auto;border-radius:8px}#map.village-map-25 .pin25{position:absolute;z-index:5;transform:translate(-50%,-50%);width:5.8%;height:auto;aspect-ratio:1;padding:0;margin:0;min-width:0;min-height:0;border:0!important;border-radius:50%;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0;cursor:pointer;touch-action:manipulation}#map.village-map-25 .pin25:hover{background:transparent!important;box-shadow:none!important}#map.village-map-25 .pin25:focus-visible{outline:3px solid #135bd8;outline-offset:2px}#map.village-map-25 .pin25 span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}`;
   document.head.append(style);
+
   function showVillageMap() {
     const map = document.getElementById('map');
     if (!map) return;
-    if (!location.hash.startsWith('#village')) {
-      map.classList.remove('village-map-25');
-      return;
-    }
+    if (!location.hash.startsWith('#village')) { map.classList.remove('village-map-25'); return; }
     const agriculture = document.getElementById('agriculture');
-    if (agriculture) {
-      agriculture.hidden = true;
-      agriculture.style.display = 'none';
-    }
+    if (agriculture) { agriculture.hidden = true; agriculture.style.display = 'none'; }
     map.classList.add('village-map-25');
     map.replaceChildren();
     const image = document.createElement('img');
     image.src = 'carte-25-reperes.jpg';
-    image.alt = 'Carte patrimoniale de Marquixanes avec 25 repères numérotés';
+    image.alt = 'Carte patrimoniale de Marquixanes avec les 25 repères numérotés';
     map.append(image);
-    const selectedNumber = location.hash.startsWith('#village/repere-') ? Number(location.hash.split('repere-')[1]) : 0;
     points.forEach(([number,x,y]) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'pin pin25 ' + (number <= 10 ? 'red' : 'blue');
-      button.textContent = String(number);
+      button.className = 'pin pin25';
       button.style.left = x + '%';
       button.style.top = y + '%';
       button.setAttribute('aria-label', 'Ouvrir la fiche du repère ' + number);
-      button.setAttribute('aria-current', String(selectedNumber === number));
       button.addEventListener('click', () => { location.hash = '#village/repere-' + number; });
       map.append(button);
     });
