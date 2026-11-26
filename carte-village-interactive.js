@@ -24,7 +24,7 @@
     map.classList.add('village-map-25');
     map.replaceChildren();
     const image = document.createElement('img');
-    image.src = 'carte-25-rep%C3%A8res.jpg';
+    image.src = 'carte-25-reperes.jpg';
     image.alt = 'Carte patrimoniale de Marquixanes avec 25 repères numérotés';
     map.append(image);
     const selectedNumber = location.hash.startsWith('#village/repere-') ? Number(location.hash.split('repere-')[1]) : 0;
