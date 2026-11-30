@@ -76,6 +76,32 @@ fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;margin:12px
 "use strict";
 const $ = id => document.getElementById(id);
 const projects = globalThis.patrimoineProjects;
+const villageImageLinks = {
+  1: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-01-vil-high.jpg",
+  2: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-02-vil-high.jpg",
+  3: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-03-vil-high.jpg",
+  4: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-04-vil-high.jpg",
+  5: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-05-vil-high.jpg",
+  6: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-06-vil-high.jpg",
+  7: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-07-vil-high.jpg",
+  8: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-08-vil-high.jpg",
+  9: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-09-vil-high.jpg",
+  10: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-10-vil-high.jpg",
+  11: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-11-vil-high.jpg",
+  12: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-12-vil-high.jpg",
+  13: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-13-vil-high.jpg",
+  14: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-14-vil-high.jpg",
+  15: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-15-vil-high.jpg",
+  16: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-16-vil-high.jpg",
+  17: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-17-vil-high.jpg",
+  18: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-18-vil-high.jpg",
+  19: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-19-vil-high.jpg",
+  21: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-21-vil-high-pzwv8z.jpg",
+  22: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-22-vil-high-185d2c.jpg",
+  23: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-23-vil-high-95wrb1.jpg",
+  24: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-24-vil-high-cviqfj.jpg",
+  25: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-25-vil-high-mxgmc8.jpg"
+};
 let project, point, activePin;
 const reservedNumbers = p => [p.number,...p.extra.map(pin=>pin.number)];
 const pointLabel = p => reservedNumbers(p).join("–");
@@ -190,9 +216,10 @@ function render() {
     }
     card.append(panel);
   }
-  if(point.image) {
+  const imageSource = project===projects.village ? (villageImageLinks[point.number] || point.image) : point.image;
+  if(imageSource) {
     const image = node("img",undefined,"art");
-    image.src = point.image;
+    image.src = imageSource;
     image.alt = "Illustration ou planche du repère "+point.number+" — "+point.title;
     card.append(image);
   }
