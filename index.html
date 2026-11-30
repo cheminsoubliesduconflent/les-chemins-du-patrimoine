@@ -144,6 +144,27 @@ function preferredVoice(lang) {
   const saved=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase());
   return saved||voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()))||null;
 }
+function stopSpeech() { window.speechSynthesis?.cancel(); }
+function speak(text, lang) {
+  if(!text || !text.trim()) { notice("Aucun texte à lire pour ce repère."); return; }
+  if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+    notice("La lecture vocale n’est pas prise en charge par ce navigateur."); return;
+  }
+  stopSpeech();
+  const voice=preferredVoice(lang);
+  if(!voice) {
+    const label=Object.values(VOICE_LANGUAGES).find(item=>item.tag===lang)?.label||lang;
+    notice("Aucune voix "+label+" n’est disponible sur cet appareil.");
+    return;
+  }
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=lang;
+  utterance.voice=voice;
+  utterance.onerror=event=>{
+    if(!["canceled","interrupted"].includes(event.error)) notice("La lecture vocale a rencontré un problème.");
+  };
+  window.speechSynthesis.speak(utterance);
+}
 function node(tag,text,cls) {
   const element = document.createElement(tag);
   if(text !== undefined) element.textContent = text;
