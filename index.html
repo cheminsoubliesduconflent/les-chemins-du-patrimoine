@@ -26,6 +26,18 @@ fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;margin:12px
 .home-booklet span{display:block;margin-top:10px}
 .home-booklet:hover{box-shadow:0 4px 14px #0002;transform:translateY(-1px)}
 @media(max-width:650px){.home-booklets-grid{grid-template-columns:1fr}.home-booklets{padding:14px}}
+
+select{font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+.voice-settings{margin:0 0 18px;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-radius:15px}
+.voice-settings h2{font-size:22px;margin-bottom:4px}
+.voice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.voice-choice{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px}
+.voice-choice label{font-weight:700}
+.voice-choice select{grid-column:1/-1;width:100%}
+.voice-choice button{grid-column:1/-1;justify-self:start}
+#voice-help{font-size:14px;margin-top:8px}
+@media(max-width:760px){.voice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.voice-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -54,6 +66,17 @@ fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;margin:12px
 
 <div class="intro"><h1 id="projectTitle"></h1><p class="muted">Choisissez un repère pour afficher sa fiche et écouter sa présentation.</p></div>
 <p id="status" class="status" role="status" hidden></p>
+<section class="voice-settings" aria-labelledby="voice-title">
+  <h2 id="voice-title">Essayer les voix de lecture</h2>
+  <p class="muted">Choisissez une voix disponible sur cet appareil, puis écoutez un court essai. Votre choix sera conservé dans ce navigateur.</p>
+  <div class="voice-grid">
+    <div class="voice-choice"><label for="voice-fr">Français</label><select id="voice-fr"></select><button type="button" data-test-voice="fr">Tester</button></div>
+    <div class="voice-choice"><label for="voice-en">English</label><select id="voice-en"></select><button type="button" data-test-voice="en">Test</button></div>
+    <div class="voice-choice"><label for="voice-ca">Català</label><select id="voice-ca"></select><button type="button" data-test-voice="ca">Provar</button></div>
+    <div class="voice-choice"><label for="voice-es">Español</label><select id="voice-es"></select><button type="button" data-test-voice="es">Probar</button></div>
+  </div>
+  <p id="voice-help" class="muted" role="status"></p>
+</section>
 <div class="layout">
 <section class="panel"><section id="agriculture" class="agriculture" aria-labelledby="agri-title" hidden>
 <h2 id="agri-title">L’agriculture du Moyen Âge à nos jours</h2>
@@ -107,25 +130,79 @@ let project, point, activePin;
 const reservedNumbers = p => [p.number,...p.extra.map(pin=>pin.number)];
 const pointLabel = p => reservedNumbers(p).join("–");
 function stopSpeech() { window.speechSynthesis?.cancel(); }
+const VOICE_LANGUAGES = {
+  fr:{tag:"fr-FR",label:"Français",sample:"Bonjour. Ceci est un essai de voix en français."},
+  en:{tag:"en-GB",label:"English",sample:"Hello. This is a short English voice test."},
+  ca:{tag:"ca-ES",label:"Català",sample:"Bon dia. Aquesta és una prova breu de veu en català."},
+  es:{tag:"es-ES",label:"Español",sample:"Hola. Esta es una breve prueba de voz en español."}
+};
+function preferredVoice(lang) {
+  const key=Object.keys(VOICE_LANGUAGES).find(k=>VOICE_LANGUAGES[k].tag===lang);
+  const voices=window.speechSynthesis?.getVoices()||[];
+  if(!key) return voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));
+  const saved=localStorage.getItem("patrimoine-voice-"+key);
+  return voices.find(v=>v.voiceURI===saved)||null;
+}
+function updateVoiceSelectors() {
+  const help=$("voice-help");
+  if(!window.speechSynthesis) {
+    if(help) help.textContent="La lecture vocale n’est pas prise en charge par ce navigateur.";
+    return;
+  }
+  const voices=window.speechSynthesis.getVoices();
+  for(const [key,setting] of Object.entries(VOICE_LANGUAGES)) {
+    const select=$("voice-"+key);
+    if(!select) continue;
+    const matches=voices.filter(v=>v.lang.toLowerCase().startsWith(setting.tag.slice(0,2).toLowerCase()));
+    const saved=localStorage.getItem("patrimoine-voice-"+key);
+    select.replaceChildren();
+    const placeholder=node("option",matches.length?"Choisir une voix":"Aucune voix disponible dans ce navigateur");
+    placeholder.value="";
+    select.append(placeholder);
+    for(const voice of matches) {
+      const option=node("option",voice.name+" — "+voice.lang+(voice.localService?"":" (en ligne)"));
+      option.value=voice.voiceURI;
+      select.append(option);
+    }
+    const selected=matches.find(v=>v.voiceURI===saved)||matches.find(v=>v.localService)||matches[0];
+    select.value=selected?.voiceURI||"";
+    select.disabled=!matches.length;
+    select.onchange=()=>localStorage.setItem("patrimoine-voice-"+key,select.value);
+  }
+  if(help) {
+    const ca=voices.filter(v=>v.lang.toLowerCase().startsWith("ca"));
+    help.textContent=ca.length
+      ?"Les voix catalanes disponibles sont listées ci-dessus. La liste dépend des voix installées sur votre ordinateur."
+      :"Aucune voix catalane n’est actuellement détectée. Installez une voix catalane dans Windows pour pouvoir la choisir ici.";
+  }
+}
+function stopSpeech() { window.speechSynthesis?.cancel(); }
 function speak(text, lang) {
-  if(!text.trim()) { notice("Saisissez le texte à lire."); return; }
+  if(!text.trim()) { notice("Aucun texte à lire pour ce repère."); return; }
   if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-    notice("La lecture automatique est indisponible. Ajoutez un fichier audio."); return;
+    notice("La lecture automatique est indisponible dans ce navigateur."); return;
   }
   stopSpeech();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = lang;
-  const voices = speechSynthesis.getVoices().filter(v => v.lang.slice(0,2) === lang.slice(0,2));
-  const voice = voices.find(v => v.localService) || voices[0];
-  if(lang === "ca-ES" && !voice) {
-    notice("Aucune voix catalane n’est disponible dans ce navigateur. Vous pouvez ajouter un enregistrement catalan à la fiche.");
+  const voice=preferredVoice(lang);
+  if(!voice) {
+    const label=Object.values(VOICE_LANGUAGES).find(x=>x.tag===lang)?.label||lang;
+    notice("Aucune voix "+label+" n’est disponible. Choisissez ou installez une voix pour cette langue.");
     return;
   }
-  if(voice) utterance.voice = voice;
+  utterance.voice=voice;
   utterance.onerror = event => {
-    if(!["canceled","interrupted"].includes(event.error)) notice("La voix est indisponible. Ajoutez un enregistrement dans cette langue.");
+    if(!["canceled","interrupted"].includes(event.error)) notice("La voix sélectionnée est indisponible.");
   };
-  speechSynthesis.speak(utterance);
+  window.speechSynthesis.speak(utterance);
+}
+for(const button of document.querySelectorAll("[data-test-voice]")) {
+  button.addEventListener("click",()=>speak(VOICE_LANGUAGES[button.dataset.testVoice].sample,VOICE_LANGUAGES[button.dataset.testVoice].tag));
+}
+if(window.speechSynthesis) {
+  updateVoiceSelectors();
+  window.speechSynthesis.addEventListener("voiceschanged",updateVoiceSelectors);
 }
 function node(tag,text,cls) {
   const element = document.createElement(tag);
