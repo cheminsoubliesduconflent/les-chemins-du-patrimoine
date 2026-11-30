@@ -24,8 +24,6 @@
       return;
     }
     if (!image) return;
-    const agriculture = document.getElementById('agriculture');
-    if (agriculture) { agriculture.hidden = true; agriculture.style.display = 'none'; }
     map.classList.add('village-map-25');
     image.src = window.villageMap25 || 'carte-25-reperes.jpg';
     image.alt = 'Carte patrimoniale de Marquixanes avec les 25 repères numérotés';
