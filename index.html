@@ -14,12 +14,12 @@ button,.link{border:1px solid var(--line);border-radius:8px;background:var(--whi
 @media(max-width:740px){main{padding-top:20px}.layout{grid-template-columns:1fr}.bar,main{width:calc(100% - 24px)}.panel{padding:12px}.map{max-width:420px}.art{max-height:none}.pin{width:28px;height:28px}}
 fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:10px 12px}legend{font-weight:700}.listen{margin:12px 0;padding:10px 12px;background:var(--paper);border-radius:9px}.listen strong{display:block;margin-bottom:5px}.listen button{margin-right:8px}.listen audio{margin:4px 0}.map .pin{width:clamp(23px,4vw,31px);height:clamp(23px,4vw,31px)}.art{max-height:none;width:100%;object-fit:contain}.map>img:not([src]){min-height:140px}.pin{z-index:1}.pin[aria-current=true]{z-index:2}
 .agriculture{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:12px;margin-bottom:17px}.agriculture h2{font-size:21px}.agriculture .list{margin:9px 0 0}.agriculture button{flex:1 1 44%;text-align:left}.place-option{display:flex;align-items:center;gap:.55rem}.place-option input{width:auto}.map .pin{width:clamp(14px,2.9vw,25px);height:clamp(14px,2.9vw,25px);font-size:clamp(9px,1.5vw,12px);border-width:1px}.map .pin:not([aria-current=true]){background:#fffdf8;color:#253e36;border-color:#253e36}
-.brand{color:inherit;text-decoration:none}.brand small{display:block;color:#e1e9dc;font:inherit;font-size:.55em}.switch a{padding:6px 10px;color:white;border-radius:8px;text-decoration:none}.switch a[aria-current=page]{background:white;color:var(--green)}.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.route{display:block;background:var(--white);border:1px solid var(--line);border-radius:15px;overflow:hidden;color:inherit;text-decoration:none}.route:hover strong{text-decoration:underline}.route img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.route>div{padding:16px}.route strong,footer a,#umap a{color:var(--accent)}footer{border-top:1px solid var(--line);padding:14px 0}#card{scroll-margin-top:12px}@media(max-width:620px){.routes{grid-template-columns:1fr}}
+.brand{color:inherit;text-decoration:none}.brand small{display:block;color:#e1e9dc;font:inherit;font-size:.55em}.switch a{padding:6px 10px;color:white;border-radius:8px;text-decoration:none}.switch a[aria-current=page]{background:white;color:var(--green)}.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.route{display:block;background:var(--white);border:1px solid var(--line);border-radius:15px;overflow:hidden;color:inherit;text-decoration:none}.route:hover strong{text-decoration:underline}.route img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.route[href="#eglise"] img{object-position:center 62%}.route>div{padding:16px}.route strong,footer a{color:var(--accent)}footer{border-top:1px solid var(--line);padding:14px 0}#card{scroll-margin-top:12px}@media(max-width:620px){.routes{grid-template-columns:1fr}}
 .brand{display:flex;align-items:center;gap:clamp(9px,2vw,16px);line-height:1.12}.brand-logo{display:block;flex:none;width:clamp(65px,12vw,122px);height:auto;border-radius:5px}.brand small{margin-top:4px}
 
 .home-booklets{margin:28px 0 10px;padding:20px;background:var(--white);border:1px solid var(--line);border-radius:15px;text-align:center}
 .home-booklets h2{margin:0 0 14px;font-family:Georgia,serif;font-size:clamp(22px,3vw,30px)}
-.home-booklets-banner{display:block;width:min(100%,640px);height:auto;margin:0 auto 16px;border-radius:10px;box-shadow:0 3px 12px #0002}
+
 .home-booklets-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .home-booklet{display:block;padding:12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--green);font-weight:700;background:var(--white)}
 .home-booklet img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:8px}
@@ -39,7 +39,7 @@ fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;margin:12px
 </div>
 <section class="home-booklets" aria-labelledby="home-booklets-title">
 <h2 id="home-booklets-title">Feuilletez les livrets de visite</h2>
-<img class="home-booklets-banner" src="https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/feuilleter-les-livrets01-high.jpg" alt="Feuilletez les livrets de visite" loading="eager" decoding="async">
+
 <div class="home-booklets-grid">
 <a class="home-booklet" href="https://heyzine.com/flip-book/8d36a0e339.html" target="_blank" rel="noopener noreferrer">
 <img src="https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/livre-ouvert-village-high.jpg" alt="Livre ouvert du livret de visite du village" loading="eager" decoding="async">
@@ -58,7 +58,7 @@ fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;margin:12px
 <section class="panel"><section id="agriculture" class="agriculture" aria-labelledby="agri-title" hidden>
 <h2 id="agri-title">L’agriculture du Moyen Âge à nos jours</h2>
 <div id="thematicList" class="list" aria-label="Choisir une période"></div></section>
-<h2 id="mapTitle">Carte patrimoniale</h2><p id="umap"><a href="https://umap.openstreetmap.de/fr/map/les-chemins-du-patrimoine-les-chemins-oublies-du-c_166991?share#19/42.641294/2.484865">Ouvrir la carte uMap</a></p><p id="mapHelp" class="muted legend"></p><div id="map" class="map"><img id="mapImage" alt="Carte ou plan de la visite"></div></section>
+<h2 id="mapTitle">Carte patrimoniale</h2><p id="mapHelp" class="muted legend"></p><div id="map" class="map"><img id="mapImage" alt="Carte ou plan de la visite"></div></section>
 <section class="panel" aria-label="Fiches des repères">
 <div id="list" class="list" aria-label="Choisir un repère"></div>
 <article id="card"></article>
@@ -69,7 +69,8 @@ fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;margin:12px
 <footer><div class="bar"><span>© 2026 Les Chemins Oubliés du Conflent</span><a href="https://www.cheminsconflent.com/">Site de l’association</a></div></footer>
 <script src="parcours-village.js"></script>
   <script src="parcours-village-25.js"></script>
-  <script src="carte-village-interactive.js?v=20261126b"></script>
+  <script src="carte-village-map.js?v=20261130"></script>
+  <script src="carte-village-interactive.js?v=20261130"></script>
 <script src="parcours-eglise.js"></script>
 <script>
 "use strict";
@@ -127,8 +128,8 @@ function render() {
   $("projectTitle").textContent = project.title;
   $("mapHelp").textContent = "Touchez un repère sur le plan ou choisissez son numéro.";
   $("mapTitle").textContent = project===projects.village ? "Carte patrimoniale" : "Plan de l’église";
-  $("umap").hidden = project!==projects.village;
-  if($("mapImage").getAttribute("src")!==project.map) $("mapImage").src = project.map;
+  const mapSource = project===projects.village && window.villageMap25 ? window.villageMap25 : project.map;
+  if($("mapImage").getAttribute("src")!==mapSource) $("mapImage").src = mapSource;
   $("map").querySelectorAll(".pin").forEach(el => el.remove());
   $("list").replaceChildren();
   $("thematicList").replaceChildren();
