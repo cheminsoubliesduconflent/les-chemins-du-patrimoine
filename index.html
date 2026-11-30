@@ -161,14 +161,11 @@ function render() {
   $("map").querySelectorAll(".pin").forEach(el => el.remove());
   $("list").replaceChildren();
   $("thematicList").replaceChildren();
-  $("agriculture").hidden = !project.points.some(p=>p.offMap);
+  $("agriculture").hidden = true;
   const ordered = listPoints();
   for(const p of ordered) {
     if(p.offMap) {
-      const button = marker(p);
-      const period = p.title.match(/\d{4}–\d{4}$/)?.[0];
-      button.textContent = period ? p.number+" · "+period : p.number+" · "+p.title;
-      $("thematicList").append(button);
+      $("list").append(marker(p));
       continue;
     }
     for(const location of [p,...p.extra]) {
