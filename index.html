@@ -184,14 +184,15 @@ function render() {
     card.append(node("p","Cette visite ne contient encore aucun repère."));
     return;
   }
-  card.append(node("h2",pointLabel(point)+". "+point.title));
-  if(point.text) card.append(node("p",point.text,"content"));
+  const imageOnlyVillage = project===projects.village;
+  card.append(node("h2",imageOnlyVillage ? pointLabel(point)+" — Repère du village" : pointLabel(point)+". "+point.title));
+  if(!imageOnlyVillage && point.text) card.append(node("p",point.text,"content"));
   for(const [label,lang,text,file,listenLabel,stopLabel,textLabel] of [
     ["Français","fr-FR",point.transcript,point.audio,"Écouter","Arrêter","Lire le texte"],
     ["English","en-GB",point.transcriptEn,point.audioEn,"Listen","Stop","Read the text"],
     ["Català","ca-ES",point.transcriptCa,point.audioCa,"Escolta","Atura","Llegeix el text"]
   ]) {
-    if(!text && !file) continue;
+    if(imageOnlyVillage ? !file : (!text && !file)) continue;
     const panel=node("section",undefined,"listen");
     panel.lang=lang;
     panel.append(node("strong",label));
@@ -209,7 +210,7 @@ function render() {
       stop.onclick=stopSpeech;
       panel.append(read,stop);
     }
-    if(text) {
+    if(text && !imageOnlyVillage) {
       const details=node("details");
       details.append(node("summary",textLabel),node("p",text,"content"));
       panel.append(details);
@@ -223,7 +224,7 @@ function render() {
     image.alt = "Illustration ou planche du repère "+point.number+" — "+point.title;
     card.append(image);
   }
-  if(point.source) card.append(node("small",point.source,"reference content"));
+  if(point.source && !imageOnlyVillage) card.append(node("small",point.source,"reference content"));
   const index = ordered.indexOf(point);
   const nav = node("div",undefined,"actions nav");
   for(const [offset,label] of [[-1,"Repère précédent"],[1,"Repère suivant"]]) {
