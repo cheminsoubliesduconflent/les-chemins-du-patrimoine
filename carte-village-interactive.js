@@ -3,15 +3,15 @@
 
   // Zones de clic alignées sur les 25 numéros imprimés sur l’affiche.
   const points = [
-    [1,52.0,39.6],[2,45.7,35.9],[3,49.9,35.9],[4,42.8,34.4],[5,61.7,31.4],
-    [6,68.5,35.6],[7,65.9,35.6],[8,61.6,43.1],[9,53.0,43.4],[10,48.7,42.3],
-    [11,39.8,38.7],[12,32.7,36.8],[13,45.0,45.1],[14,50.9,48.4],[15,53.9,50.3],
-    [16,57.3,52.0],[17,57.7,56.4],[18,54.7,58.7],[19,62.9,48.4],[20,72.1,22.4],
-    [21,91.3,34.2],[22,91.3,39.4],[23,91.3,45.4],[24,91.3,51.6],[25,71.9,19.4]
+    [1,47.8,42.9],[2,41.3,39.3],[3,43.6,38.8],[4,39.2,37.5],[5,51.9,32.2],
+    [6,56.7,38.5],[7,54.7,38.5],[8,51.8,50.0],[9,46.0,50.1],[10,43.0,48.4],
+    [11,36.7,43.0],[12,32.1,40.9],[13,40.2,52.3],[14,44.6,59.1],[15,47.9,63.0],
+    [16,48.7,67.4],[17,48.7,75.0],[18,46.7,78.8],[19,53.1,59.7],[20,59.7,19.2],
+    [21,62.3,16.8],[22,69.6,36.4],[23,69.8,40.7],[24,69.7,44.2],[25,70.2,48.1]
   ];
 
   const style = document.createElement('style');
-  style.textContent = `#map.village-map-25{position:relative;max-width:none;width:100%;margin:0 auto}#map.village-map-25>#mapImage{display:block;width:100%;height:auto;border-radius:8px}#map.village-map-25 .pin25{position:absolute;z-index:5;transform:translate(-50%,-50%);width:5.8%;aspect-ratio:1;padding:0;margin:0;min-width:0;min-height:0;border:0!important;border-radius:50%;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0;cursor:pointer;touch-action:manipulation}#map.village-map-25 .pin25:hover{background:transparent!important;box-shadow:none!important}#map.village-map-25 .pin25:focus-visible{outline:3px solid #135bd8;outline-offset:2px}`;
+  style.textContent = `#map.village-map-25{position:relative;max-width:none;width:100%;margin:0 auto}#map.village-map-25>#mapImage{display:block;width:100%;height:auto;border-radius:8px}#map.village-map-25 .pin25{position:absolute;z-index:5;transform:translate(-50%,-50%);width:3.4%;aspect-ratio:1;padding:0;margin:0;min-width:0;min-height:0;border:0!important;border-radius:50%;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0;cursor:pointer;touch-action:manipulation}#map.village-map-25 .pin25:hover{background:transparent!important;box-shadow:none!important}#map.village-map-25 .pin25:focus-visible{outline:3px solid #135bd8;outline-offset:2px}`;
   document.head.append(style);
 
   function showVillageMap() {
@@ -27,7 +27,7 @@
     const agriculture = document.getElementById('agriculture');
     if (agriculture) { agriculture.hidden = true; agriculture.style.display = 'none'; }
     map.classList.add('village-map-25');
-    image.src = 'carte-25-reperes.jpg';
+    image.src = window.villageMap25 || 'carte-25-reperes.jpg';
     image.alt = 'Carte patrimoniale de Marquixanes avec les 25 repères numérotés';
     map.querySelectorAll('.pin').forEach(button => button.remove());
     map.querySelectorAll('.pin25').forEach(button => button.remove());
