@@ -119,6 +119,19 @@ header{padding:10px 0}
 .intro h1::after{margin:12px auto 1px}
 .intro p{margin:0;font-size:clamp(18px,2.4vw,25px);color:#59432c}
 @media(max-width:740px){.intro{min-height:220px;padding:36px 24px}}
+
+/* Liseré doré inspiré du repère 7 de l'église. */
+#home .intro::before{
+  content:"";
+  display:block;
+  position:absolute;
+  inset:14px;
+  border:3px solid #d6a021;
+  border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(255,244,197,.92),0 0 0 1px rgba(137,59,25,.45);
+  pointer-events:none;
+}
+@media(max-width:740px){#home .intro::before{inset:10px;border-width:2px}}
 </style>
 </head>
 <body>
