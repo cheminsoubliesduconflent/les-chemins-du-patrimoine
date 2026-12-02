@@ -274,30 +274,54 @@ body.presentation .origin-grid,body.presentation .path-band .section-inner,body.
  <p>Un projet de l’association Les Chemins Oubliés du Conflent</p>
 </footer>
 <div id="slideControls" aria-label="Commandes de présentation">
- <button id="prevSlide" type="button" aria-label="Diapositive précédente">‹</button><span id="slideCount">1 / 8</span><button id="nextSlide" type="button" aria-label="Diapositive suivante">›</button><button id="exitPresentation" type="button" aria-label="Quitter le mode présentation">Quitter</button>
+ <button id="prevSlide" type="button" aria-label="Diapositive précédente">‹</button><span id="slideCount">1 / 10</span><button id="pauseSlide" type="button" aria-label="Mettre en pause le diaporama">Pause</button><button id="nextSlide" type="button" aria-label="Diapositive suivante">›</button><button id="exitPresentation" type="button" aria-label="Quitter le mode présentation">Quitter</button>
 </div>
 <script>
 (()=> {
  const slides=[...document.querySelectorAll("[data-slide]")];
  const body=document.body, count=document.getElementById("slideCount");
- let index=0, presenting=false;
+ const pauseBtn=document.getElementById("pauseSlide");
+ const intervalMs=10000;
+ let index=0, presenting=false, paused=false, timer=null;
+ function clearTimer(){
+  if(timer!==null){window.clearTimeout(timer);timer=null;}
+ }
+ function scheduleNext(){
+  clearTimer();
+  if(presenting&&!paused&&index<slides.length-1){
+   timer=window.setTimeout(()=>show(index+1),intervalMs);
+  }
+ }
  function show(n){
   index=Math.max(0,Math.min(slides.length-1,n));
   slides.forEach((s,i)=>s.classList.toggle("active",i===index));
   count.textContent=(index+1)+" / "+slides.length;
-  if(presenting) window.scrollTo(0,0);
+  if(presenting)window.scrollTo(0,0);
+  scheduleNext();
  }
  function start(){
-  presenting=true;body.classList.add("presentation");show(0);
+  clearTimer();presenting=true;paused=false;
+  pauseBtn.textContent="Pause";
+  body.classList.add("presentation");
+  show(0);
+ }
+ function togglePause(){
+  if(!presenting)return;
+  paused=!paused;
+  pauseBtn.textContent=paused?"Reprendre":"Pause";
+  if(paused)clearTimer();else scheduleNext();
  }
  function stop(){
-  presenting=false;body.classList.remove("presentation");
+  clearTimer();presenting=false;paused=false;
+  body.classList.remove("presentation");
   slides.forEach(s=>s.classList.remove("active"));
+  pauseBtn.textContent="Pause";
  }
  document.getElementById("presentBtn").addEventListener("click",start);
  document.getElementById("startPresentation").addEventListener("click",start);
  document.getElementById("prevSlide").addEventListener("click",()=>show(index-1));
  document.getElementById("nextSlide").addEventListener("click",()=>show(index+1));
+ pauseBtn.addEventListener("click",togglePause);
  document.getElementById("exitPresentation").addEventListener("click",stop);
  document.addEventListener("keydown",e=>{
   if(!presenting)return;
