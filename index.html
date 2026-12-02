@@ -120,6 +120,18 @@ header{padding:10px 0}
 .intro p{margin:0;font-size:clamp(18px,2.4vw,25px);color:#59432c}
 @media(max-width:740px){.intro{min-height:220px;padding:36px 24px}}
 
+#map{scroll-margin-top:80px}
+.layout.village-map-layout #map .pin[aria-current=true]{
+ width:clamp(29px,3.4vw,40px);height:clamp(29px,3.4vw,40px);
+ font-size:clamp(12px,1.5vw,16px);font-weight:900;
+ background:var(--accent);color:#fff;border:3px solid #fff;
+ outline:3px solid var(--accent);
+ box-shadow:0 0 0 6px rgba(181,139,84,.48),0 4px 10px #0008;
+ transform:translate(-50%,-50%) scale(1.08);z-index:30
+}
+.layout.village-map-layout #list button[aria-current=true]{
+ font-weight:900;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent);z-index:2
+}
 </style>
 </head>
 <body>
@@ -424,8 +436,10 @@ function route(scroll) {
   point = project.points.find(p=>reservedNumbers(p).includes(number)) || listPoints()[0] || null;
   activePin = point && ([point,...point.extra].find(p=>p.number===number) || point);
   render();
-  if(match[2] && (window.matchMedia("(max-width: 740px)").matches || !scroll)) $("card").scrollIntoView();
-  else if(!match[2] && scroll) window.scrollTo(0,0);
+  if(match[2]) {
+    if(project===projects.village) $("map").scrollIntoView({block:"start"});
+    else if(window.matchMedia("(max-width: 740px)").matches || !scroll) $("card").scrollIntoView();
+  } else if(scroll) window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",()=>route(true));
 route(false);
