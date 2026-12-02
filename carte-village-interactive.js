@@ -11,7 +11,7 @@
   ];
 
   const style = document.createElement('style');
-  style.textContent = `#map.village-map-25{position:relative;max-width:none;width:100%;margin:0 auto}#map.village-map-25>#mapImage{display:block;width:100%;height:auto;border-radius:8px}#map.village-map-25 .pin25{position:absolute;z-index:5;transform:translate(-50%,-50%);width:3.4%;aspect-ratio:1;padding:0;margin:0;min-width:0;min-height:0;border:0!important;border-radius:50%;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0;cursor:pointer;touch-action:manipulation}#map.village-map-25 .pin25:hover{background:transparent!important;box-shadow:none!important}#map.village-map-25 .pin25:focus-visible{outline:3px solid #135bd8;outline-offset:2px}`;
+  style.textContent = `#map.village-map-25{position:relative;max-width:none;width:100%;margin:0 auto}#map.village-map-25>#mapImage{display:block;width:100%;height:auto;border-radius:8px}#map.village-map-25 .pin25{position:absolute;z-index:5;transform:translate(-50%,-50%);width:3.4%;aspect-ratio:1;padding:0;margin:0;min-width:0;min-height:0;border:0!important;border-radius:50%;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0;cursor:pointer;touch-action:manipulation}#map.village-map-25 .pin25:hover{background:transparent!important;box-shadow:none!important}#map.village-map-25 .pin25:focus-visible{outline:3px solid #135bd8;outline-offset:2px}#map.village-map-25 .pin25[aria-current="true"]{z-index:20;transform:translate(-50%,-50%) scale(1.18);background:rgba(255,255,255,.48)!important;border:3px solid #fff!important;outline:3px solid #98362b;outline-offset:1px;box-shadow:0 0 0 6px rgba(152,54,43,.46),0 2px 8px #0008!important}`;
   document.head.append(style);
 
   function showVillageMap() {
@@ -29,6 +29,8 @@
     image.alt = 'Carte patrimoniale de Marquixanes avec les 25 repères numérotés';
     map.querySelectorAll('.pin').forEach(button => button.remove());
     map.querySelectorAll('.pin25').forEach(button => button.remove());
+    const selectedMatch = location.hash.match(/^#village\/repere-(\d+)$/);
+    const selectedNumber = selectedMatch ? Number(selectedMatch[1]) : NaN;
     points.forEach(([number,x,y]) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -36,6 +38,7 @@
       button.style.left = x + '%';
       button.style.top = y + '%';
       button.setAttribute('aria-label', 'Ouvrir la fiche du repère ' + number);
+      button.setAttribute('aria-current', String(number === selectedNumber));
       button.addEventListener('click', () => { location.hash = '#village/repere-' + number; });
       map.append(button);
     });
