@@ -86,13 +86,20 @@ h3{font:700 23px/1.2 var(--serif);color:var(--bleu);margin:0 0 10px}
 .earth-item{display:grid;grid-template-columns:88px 1fr;gap:15px;align-items:start;padding:14px 0;border-top:1px solid #d5c7a6}
 .earth-item b{color:var(--rouge)}
 .earth-item p{margin:0}
-.statline{background:var(--bleu2);color:white;padding:25px 22px;text-align:center;font-family:var(--serif);font-size:clamp(22px,3vw,34px)}
+.statline{display:grid;justify-items:center;gap:.18em;background:var(--bleu2);color:white;padding:36px 22px;text-align:center;font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.12}
 .book-links{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
 .book-link{padding:20px;border:1px solid #dbcba6;background:#fffdf8;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .book-link:hover{border-color:var(--rouge);box-shadow:0 8px 22px rgba(0,0,0,.08)}
 .book-link span{font-weight:bold;color:var(--bleu)}
 .footer{background:#132239;color:#e8e4d9;padding:36px 24px;text-align:center}
 .footer p{margin:5px auto;max-width:850px;font-size:14px}
+.footer-logo{display:block;width:120px;aspect-ratio:1;object-fit:contain;border-radius:50%;background:#fff;margin:0 auto 12px;box-shadow:0 6px 24px rgba(0,0,0,.24)}
+.footer-title{font:700 clamp(1.25rem,3vw,2rem)/1.2 var(--serif)!important}
+.footer-subtitle{font-size:1.05rem!important}
+body.presentation .footer.active{align-content:center;justify-items:center;gap:8px}
+body.presentation .footer-logo{width:min(360px,42vh,60vw);margin-bottom:12px}
+body.presentation .footer-title{font-size:clamp(2rem,5vw,3.8rem)!important}
+body.presentation .footer-subtitle{font-size:clamp(1.2rem,2.6vw,1.9rem)!important}
 .small-note{color:#686a6b;font-size:13px}
 #slideControls{display:none;position:fixed;z-index:40;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(19,34,57,.95);padding:9px 14px;border:1px solid var(--or);border-radius:5px;gap:10px;align-items:center;color:#fff}
 #slideControls button{border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;padding:5px 10px}
@@ -261,7 +268,7 @@ body.presentation .origin-grid,body.presentation .path-band .section-inner,body.
   </div>
  </div>
 </section>
-<div class="statline slide" data-slide>21 repères remarquables · 4 repères thématiques · un parcours à votre rythme</div>
+<div class="statline slide" data-slide><span>21 repères remarquables</span><span>4 repères thématiques</span></div>
 <section class="section paper slide" id="conclusion" data-slide>
  <div class="section-inner origin-grid">
   <div>
@@ -279,8 +286,9 @@ body.presentation .origin-grid,body.presentation .path-band .section-inner,body.
 </section>
 </main>
 <footer class="footer slide" data-slide>
- <p><strong>Les Chemins du Patrimoine · Marquixanes</strong></p>
- <p>Un projet de l’association Les Chemins Oubliés du Conflent</p>
+ <img class="footer-logo" src="assets-logo.jpg" alt="Logo des Chemins Oubliés du Conflent">
+ <p class="footer-title"><strong>Les Chemins du Patrimoine<br>Marquixanes</strong></p>
+ <p class="footer-subtitle">Un projet de l’association Les Chemins Oubliés du Conflent</p>
 </footer>
 <div id="slideControls" aria-label="Commandes de présentation">
  <button id="prevSlide" type="button" aria-label="Diapositive précédente">‹</button><span id="slideCount">1 / 10</span><button id="pauseSlide" type="button" aria-label="Mettre en pause le diaporama">Pause</button><button id="nextSlide" type="button" aria-label="Diapositive suivante">›</button><button id="exitPresentation" type="button" aria-label="Quitter le mode présentation">Quitter</button>
