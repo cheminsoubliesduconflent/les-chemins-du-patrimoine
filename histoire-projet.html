@@ -19,7 +19,7 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(23,41,67,.97);color:#fff;box-shadow:0 3px 14px rgba(0,0,0,.15)}
 .topbar-inner{max-width:1200px;margin:auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{font-family:var(--serif);font-weight:bold;letter-spacing:.02em;font-size:17px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:bold;letter-spacing:.02em;font-size:17px}.brand-logo{width:44px;height:44px;display:block;object-fit:contain;flex:0 0 44px;background:#fffdf8;border:2px solid var(--or);border-radius:50%;padding:2px}
 .nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nav a,.nav button{color:#fff;background:transparent;border:0;text-decoration:none;padding:8px 10px;border-radius:4px;font-size:13px;cursor:pointer}
 .nav a:hover,.nav button:hover,.nav a:focus-visible,.nav button:focus-visible{background:rgba(255,255,255,.14);outline:2px solid #e8cc8a}
@@ -134,7 +134,7 @@ body.presentation .origin-grid,body.presentation .path-band .section-inner,body.
 <body>
 <header class="topbar">
  <div class="topbar-inner">
-  <div class="brand">Les Chemins du Patrimoine</div>
+  <div class="brand"><img class="brand-logo" src="assets-logo.jpg" alt="Logo Les Chemins Oubliés du Conflent" width="44" height="44"><span>Les Chemins du Patrimoine</span></div>
   <nav class="nav" aria-label="Navigation principale">
    <a href="#origine">Origine</a><a href="#cheminement">Le parcours</a><a href="#lieux">Les lieux</a><a href="#terre">La terre</a>
    <button id="presentBtn" type="button">Mode présentation</button>
