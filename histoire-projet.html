@@ -67,7 +67,7 @@ h3{font:700 23px/1.2 var(--serif);color:var(--bleu);margin:0 0 10px}
 .card-copy{padding:20px}
 .card-copy p{margin:0;color:#56585d;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 0}
-.chip{background:#fffaf0;border:1px solid #d5c7a6;color:var(--bleu);border-radius:20px;padding:8px 13px;font-size:14px}
+.chip{display:inline-flex;align-items:center;background:#fffaf0;border:1px solid #d5c7a6;color:var(--bleu);border-radius:20px;padding:8px 13px;font-size:14px;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}.chip:hover,.chip:focus-visible{background:#f3e7c9;border-color:var(--rouge);transform:translateY(-1px);outline:2px solid #9e342e;outline-offset:2px}
 .memory{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
 .memory img{width:100%;aspect-ratio:4/3;object-fit:cover;border:7px solid #fff;box-shadow:var(--ombre)}
 .memory-list{padding-left:20px}
@@ -206,12 +206,21 @@ body.presentation .origin-grid,body.presentation .path-band .section-inner,body.
   </div>
   <div class="land-grid">
    <article class="land-card"><h3>Le cœur ancien</h3><p><strong>Centre historique, église, porte du fort, La Roque et fortifications.</strong> Ces lieux donnent les premiers repères pour comprendre l’organisation et l’histoire du village.</p></article>
-   <article class="land-card"><h3>Rues et passages</h3><p><strong>Porte Est, rue Notre-Dame et hospice des pauvres.</strong> Le parcours suit les traces conservées dans les rues et les bâtiments.</p></article>
+   <article class="land-card"><h3>Rues et passages</h3><p><strong>Porte Est (repère 7).</strong> Le parcours suit les traces conservées dans les rues et les bâtiments.</p></article>
    <article class="land-card"><h3>La mémoire collective</h3><p><strong>Monument aux morts et stèle Roquefort.</strong> Ils rappellent des épisodes et des personnes liés à l’histoire locale.</p></article>
    <article class="land-card"><h3>Le Christ de mission</h3><p>Son histoire singulière s’inscrit dans le parcours avec le cimetière et la chapelle Saint-Pons.</p></article>
   </div>
-  <div class="chips" aria-label="Repères principaux">
-   <span class="chip">Église Sainte-Eulalie et Sainte-Julie</span><span class="chip">Porte du fort</span><span class="chip">La Roque</span><span class="chip">Fortifications</span><span class="chip">Porte Est</span><span class="chip">Rue Notre-Dame</span><span class="chip">Hospice des pauvres</span><span class="chip">Monument aux morts</span><span class="chip">Stèle Roquefort</span><span class="chip">Christ de mission</span><span class="chip">Cimetière</span><span class="chip">Chapelle Saint-Pons</span>
+  <div class="chips" aria-label="Repères liés à leur fiche sur la carte patrimoniale">
+   <a class="chip" href="index.html#village/repere-1" aria-label="Ouvrir Église Sainte-Eulalie et Sainte-Julie, repère 1">Église Sainte-Eulalie et Sainte-Julie · repère 1</a>
+   <a class="chip" href="index.html#village/repere-3" aria-label="Ouvrir Porte du fort, repère 3">Porte du fort · repère 3</a>
+   <a class="chip" href="index.html#village/repere-4" aria-label="Ouvrir La Roque, repère 4">La Roque · repère 4</a>
+   <a class="chip" href="index.html#village/repere-5" aria-label="Ouvrir Fortifications, repère 5">Fortifications · repère 5</a>
+   <a class="chip" href="index.html#village/repere-7" aria-label="Ouvrir Porte Est, repère 7">Porte Est · repère 7</a>
+   <a class="chip" href="index.html#village/repere-9" aria-label="Ouvrir Hospice des pauvres, repère 9">Hospice des pauvres · repère 9</a>
+   <a class="chip" href="index.html#village/repere-16" aria-label="Ouvrir Monument aux morts, repère 16">Monument aux morts · repère 16</a>
+   <a class="chip" href="index.html#village/repere-17" aria-label="Ouvrir Christ de mission, repère 17">Christ de mission · repère 17</a>
+   <a class="chip" href="index.html#village/repere-18" aria-label="Ouvrir Chapelle Saint-Pons, repère 18">Chapelle Saint-Pons · repère 18</a>
+   <a class="chip" href="index.html#village/repere-20" aria-label="Ouvrir Stèle Roquefort, repère 20">Stèle Roquefort · repère 20</a>
   </div>
  </div>
 </section>
