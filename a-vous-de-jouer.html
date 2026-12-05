@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquixanes, à vous de jouer !</title>
+<style>
+:root{color-scheme:light;--ink:#302620;--red:#7c2d26;--line:#d7c5aa;--paper:#fffaf0;--blue:#254b65}
+*{box-sizing:border-box}body{margin:0;background:#f4ead8;color:var(--ink);font:1.04rem/1.55 system-ui,sans-serif}
+main{width:min(100% - 2rem,49rem);margin:2rem auto}header{border-top:5px solid var(--red);padding:1.4rem 0 1rem}
+h1,h2{font-family:Georgia,serif;line-height:1.12;margin:.3em 0;color:var(--red)}h1{font-size:clamp(2rem,6vw,3.8rem)}h2{font-size:clamp(1.5rem,4vw,2.1rem)}
+header p{margin:.35rem 0}
+.header-illustrations{display:flex;justify-content:center;gap:.75rem;margin:.55rem 0 1rem}
+.header-illustrations figure{display:flex;align-items:center;gap:.45rem;margin:0;padding:.35rem .65rem;background:var(--paper);border:1px solid var(--line);border-radius:.65rem}
+.header-illustrations svg{width:3rem;height:2.6rem;flex:none;color:var(--red)}
+.header-illustrations figcaption{font-size:.88rem;font-weight:650}
+.purpose{max-width:42rem;margin:.5rem 0;text-align:center;font-size:1.05rem}
+.credit{margin:.25rem 0 .85rem!important;text-align:center;font-style:italic;font-size:.92rem;color:#65574b}
+nav,.markers{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:.5rem;background:var(--paper);min-height:44px;padding:.55rem .85rem;cursor:pointer}
+button[aria-pressed=true],button[type=submit]{background:var(--red);border-color:var(--red);color:white}button:disabled{opacity:.55;cursor:default}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+article{background:var(--paper);border:1px solid var(--line);border-radius:.75rem;padding:clamp(1rem,4vw,2rem)}
+details{margin:.9rem 0}summary{cursor:pointer;color:var(--blue);font-weight:650}
+fieldset{border:0;padding:0;margin:1rem 0;min-width:0}legend{padding:0;font-weight:700;margin-bottom:.6rem}
+label{display:flex;align-items:center;gap:.7rem;min-height:44px;border:1px solid var(--line);border-radius:.4rem;padding:.5rem .7rem;margin:.5rem 0;cursor:pointer}
+input{accent-color:var(--red);width:1.1rem;height:1.1rem}#feedback:empty{display:none}#feedback{font-weight:750;color:var(--red);font-size:1.15rem}footer{margin-top:1.3rem;font-size:.9rem}
+.quiz-cover{display:block;width:min(100%,26rem);max-height:68vh;height:auto;object-fit:contain;margin:0 auto 1rem;border-radius:.5rem;box-shadow:0 6px 24px #30262022}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+:root{color-scheme:light;--ink:#30251d;--red:#7c2d26;--line:#c59b4d;--paper:#fff8e8;--blue:#254b65;--aged-yellow:#f3e5bf}
+body{background:#efe2c7;color:var(--ink)}main{width:min(100% - 1.5rem,52rem);margin:1rem auto 2rem}header{border-top:0;padding:0 0 .85rem;text-align:center}
+.quiz-cover{display:block;width:min(100%,46rem);max-height:56vh;height:auto;object-fit:contain;margin:0 auto .8rem;border-radius:.65rem;box-shadow:0 6px 22px #30262022}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.purpose{max-width:44rem;margin:.5rem auto;text-align:center;font-size:1.06rem}.welcome-line{margin:.5rem auto 0;max-width:42rem}
+.phase-sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin:.8rem 0 1rem}.phase-card{display:flex;flex-direction:column;align-items:center;gap:.22rem;text-align:center;padding:.8rem .55rem;background:var(--aged-yellow);border:1.5px solid var(--red);border-radius:.65rem;box-shadow:inset 0 0 0 2px #c99e4a55}.phase-number{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--red);color:white;font-weight:800}.phase-card strong{color:var(--red)}.phase-card small{font-size:.82rem;line-height:1.3}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}nav button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:.25rem;min-height:80px;padding:.85rem 1rem;background:var(--aged-yellow);border:1.5px solid var(--red);border-radius:.65rem}nav button strong{font-size:1.04rem}nav button small{font-size:.84rem;line-height:1.3}nav button[aria-pressed=true]{background:var(--red);color:#fff}nav button[aria-pressed=true] small{color:#fff6e8}
+#progress,#finalScore{background:var(--aged-yellow);border:1.5px solid var(--red);border-radius:.6rem;padding:.65rem .85rem}#finalScore:empty{display:none}article{background:var(--paper);border:2px solid var(--red);border-radius:.75rem;box-shadow:inset 0 0 0 3px #c99e4a44;padding:clamp(1rem,4vw,2rem)}footer{color:#65574b}
+@media(max-width:600px){main{width:min(100% - 1.1rem,52rem);margin:.55rem auto 1.2rem}.phase-sequence{grid-template-columns:1fr}.phase-card{display:grid;grid-template-columns:2rem 1fr;text-align:left;align-items:center;column-gap:.6rem;padding:.65rem}.phase-number{grid-row:span 2}.phase-card strong,.phase-card small{justify-self:start}nav{grid-template-columns:1fr}.quiz-cover{max-height:42vh}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img class="quiz-cover" src="quiz-couverture.png" alt="Illustration À vous de jouer ! : livret ouvert, vues du village et de l’église, loupe et portrait de Serge.">
+<h1 class="visually-hidden">À vous de jouer !</h1>
+<p class="purpose">Mieux connaître le village médiéval de Marquixanes et son église Sainte-Eulalie–Sainte-Julie, en s’amusant avec les livrets des Chemins du Patrimoine.</p>
+<p class="welcome-line">Observez, cherchez dans votre livret, répondez et marquez des points ! Une bonne réponse du premier coup rapporte un point.</p>
+<p class="visually-hidden">Conception : Serge Fabre — © décembre 2026</p>
+</header>
+<section class="phase-sequence" aria-label="Les trois phases du jeu">
+<div class="phase-card"><span class="phase-number">1</span><strong>Le village</strong><small>5 questions à chercher dans le livret</small></div>
+<div class="phase-card"><span class="phase-number">2</span><strong>L’église</strong><small>5 questions après le quiz du village</small></div>
+<div class="phase-card"><span class="phase-number">3</span><strong>Le défi final</strong><small>10/10 : un livret à offrir</small></div>
+</section>
+<nav aria-label="Choisir le quiz">
+<button type="button" data-route="village"><strong>Quiz du village</strong><small>5 questions · commencez ici</small></button>
+<button type="button" data-route="eglise" disabled><strong>Quiz de l’église</strong><small>Débloqué après le quiz du village</small></button>
+</nav>
+<p id="progress" aria-live="polite"></p>
+<p id="finalScore" role="status" aria-live="polite"></p>
+<button id="restart" type="button" hidden>Recommencer les deux quiz</button>
+<div class="markers" id="markers" role="group" aria-label="Choisir un repère"></div>
+<article>
+<h2 id="title" tabindex="-1"></h2>
+<details id="details"><summary>Lire le repère</summary><p id="reading"></p></details>
+<a id="source" target="_blank" rel="noopener">Voir le repère illustré sur le site</a>
+<form id="quiz">
+<fieldset><legend id="question"></legend><div id="choices"></div></fieldset>
+<button id="submit" type="button">Valider ma réponse</button>
+</form>
+<p id="feedback" role="status"></p>
+</article>
+<footer>Les Chemins Oubliés du Conflent</footer>
+</main>
+<script>
+const items = [{"key": "village-1", "title": "L’église Sainte-Eulalie et Sainte-Julie", "question": "En quelle année l’agrandissement de l’église a-t-il été achevé ?", "choices": ["1611", "1646", "1692"], "answer": 1, "reading": "Repère un. L’église Sainte-Eulalie et Sainte-Julie, une église bâtie sur la mémoire du village. Pour accéder à l’église, le visiteur emprunte un large emmarchement de pierres assemblées en calade. La porte d’entrée, encadrée d’un bel arc en marbre rose de Villefranche, présente un claveau central orné de l’effigie de Sainte-Eulalie, comme pour accueillir les fidèles. Face à l’entrée, dans la maçonnerie de pierre, on distingue encore le niveau de l’église primitive, témoignage discret des anciens sanctuaires. Le clocher-donjon, remanié en 1611, est l’un des repères les plus forts du paysage de Marquixanes. L’église actuelle fut agrandie au dix-septième siècle sur l’emplacement d’un édifice roman plus ancien, en conservant l’orientation du chœur vers l’est. Cette nouvelle église fut achevée en 1646. À l’intérieur, les nombreux retables baroques constituent l’un des plus grands trésors des lieux. Le retable du maître-autel fut sculpté en 1692 par François Nègre de Perpignan et doré en 1698 par J. Escriba."}, {"key": "village-2", "title": "Le plan cadastral et les Docks Méridionaux", "question": "Quel surnom les habitants donnaient-ils aux Docks Méridionaux ?", "choices": ["Chez Reine", "Chez Julie", "Chez Irène"], "answer": 0, "reading": "Repère deux. Une mémoire révélée : l’ancien abattoir et les Docks Méridionaux. Le plan de la Vila de Marquixanes, établi d’après les données du cadastre de 1811 et reproduit par Aymat Catafau, montre clairement le noyau ancien du village autour de l’église et de la cellera. Sur une partie de l’ancien cimetière, à gauche de la porte à bretèche comme le montre le plan, se sont succédé l’ancien abattoir communal et les Docks Méridionaux, que l’on appelait affectueusement « Chez Reine ». Le plan cadastral de 1811 montre qu’une autre partie, la plus vaste, était située à proximité immédiate de l’église Sainte-Eulalie. Ce document aide à comprendre l’organisation primitive du village : un premier espace sacré et habité, structuré autour de l’église, puis un ensemble plus large, progressivement fortifié. La photographie ancienne de cette alimentation, fournie par la famille Costes qui habitait rue du Fort, apporte une autre mémoire du lieu : celle de la vie quotidienne, du commerce de proximité et des échanges au cœur du vieux Marquixanes. Ainsi, dans un même secteur, se rejoignent la mémoire de la cellera et le souvenir vivant d’un village animé par ses habitants."}, {"key": "village-3", "title": "La cellera et la porte à bretèche", "question": "Que conservait-on dans les celliers de la cellera ?", "choices": ["Des outils de maçonnerie", "Des armes et des armures", "Les récoltes et les réserves"], "answer": 2, "reading": "Repère trois. La cellera et la porte à bretèche, rue du Fort. Au cœur du vieux Marquixanes, la rue du Fort conduit vers l’un des espaces les plus anciens du village : la cellera. Ce mot catalan désigne, dès le onzième siècle, le petit quartier de celliers groupés autour de l’église paroissiale. Ces celliers servaient à abriter les récoltes et les réserves des habitants, à l’abri des troubles et des rapines. À Marquixanes, la cellera est attestée dès 1176. Elle s’est organisée autour de l’église, sur un espace d’abord sacré, puis progressivement structuré et fortifié. Le cimetière ancien fut peu à peu repoussé vers l’est et le sud, tandis que le noyau villageois prenait forme autour de ce premier cœur défensif. La rue du Fort conserve encore la mémoire de cette organisation médiévale. Son tracé, ses murs anciens et la porte à bretèche rappellent l’existence d’un ensemble fortifié qui protégeait la cellera. La bretèche, petit ouvrage défensif en saillie au-dessus de la porte, permettait de surveiller et de défendre l’entrée du quartier. Son assommoir, une ouverture pratiquée dans le plancher, permettait de surveiller l’entrée et d’y jeter des projectiles. Selon A. Catafau, l’ouvrage date des quatorzième et quinzième siècles. En parcourant ce lieu, le visiteur découvre un témoignage précieux sur la naissance du village et l’évolution de ses fortifications. La porte à bretèche a été restaurée en 2018 grâce à la mobilisation de l’association La Cellera, de la municipalité, de la Fondation du patrimoine et des donateurs."}, {"key": "village-4", "title": "La Roque", "question": "Quel terme latin désigne la voie publique citée dans le document de 1176 ?", "choices": ["Via Romana", "Strata publica", "Via Regia"], "answer": 1, "reading": "Repère quatre. La Roque, sur les traces de la Via Conflentana. Depuis le belvédère de La Roque, le regard embrasse la vallée de la Têt, véritable couloir naturel de communication entre la plaine du Roussillon et les montagnes de Cerdagne. Dès l’Antiquité, cet axe aurait été emprunté par une voie ancienne, traditionnellement appelée Via Conflentana, reliant Elne, l’Illiberis, à la Cerdagne. Elle permettait la circulation des hommes, des marchandises et des échanges entre les territoires. Un document daté de 1176 apporte un précieux témoignage : il mentionne une strata publica, une voie publique située entre le village de Marquixanes et la Têt. Les recherches de l’historien Jean-Pierre Comps permettent de proposer le passage de cet ancien itinéraire au nord du village, entre les premières fortifications et la rivière. Si l’origine antique de cet axe est généralement admise, son tracé précis et sa chronologie restent à considérer avec prudence, car les attestations écrites conservées sont essentiellement médiévales."}, {"key": "village-5", "title": "Les fortifications", "question": "À quoi servaient les trous de boulin encore visibles dans certains murs ?", "choices": ["À fixer les échafaudages", "À évacuer l’eau de pluie", "À maintenir les gonds des portes"], "answer": 0, "reading": "Repère cinq. Les fortifications, rue des Remparts. L’histoire des fortifications de Marquixanes remonte au Moyen Âge. En 1172, Alphonse Ier d’Aragon autorise l’abbé de Saint-Martin-du-Canigou à fortifier le village afin de protéger la cellera, cœur historique où étaient notamment entreposées les récoltes. Au treizième siècle, Jacques Ier d’Aragon accorde une autorisation de construire de nouvelles fortifications, accompagnant le développement du village. En 1351, Pierre IV d’Aragon autorise la remise en état des fortifications endommagées lors des conflits de 1347. En parcourant la rue des Remparts, prenez le temps d’observer les murs en galets disposés en arêtes de poisson, les anciennes meurtrières et les nombreux trous visibles dans la maçonnerie. Certains, appelés trous de boulin, servaient à fixer les échafaudages nécessaires aux travaux de construction. Ces éléments témoignent des techniques de maçonnerie d’autrefois. Une ancienne meule de moulin est également encastrée dans le mur. Elle rappelle les nombreux moulins qui existaient autour du village et illustre une pratique courante : le réemploi des matériaux. Rien ne se perdait."}, {"key": "eglise-1", "title": "Sainte Eulalie nous accueille", "question": "Quel objet Sainte Eulalie tient-elle dans sa main gauche sur le portail ?", "choices": ["Un chapelet", "Une cloche", "Le livre d’heures"], "answer": 2, "reading": "Repère 1. Sainte Eulalie nous accueille. En entrant dans l’église, le visiteur découvre, sur le claveau du portail en marbre rose de Villefranche, la sculpture de sainte Eulalie. Cette effigie, placée au-dessus de la porte, nous invite à entrer dans un lieu de prière et de mémoire. Elle est la sainte patronne du diocèse et de nombreuses églises du département. Sainte Eulalie, une jeune martyre. Sainte Eulalie, jeune chrétienne du début du quatrième siècle, refusa d’abjurer sa foi et subit le martyre à Barcelone, selon la tradition. Elle est vénérée dans tout le Roussillon. Les attributs de sainte Eulalie. Sainte Eulalie est représentée avec trois attributs qui enrichissent son iconographie sur ce portail : la palme du martyre, symbole de la victoire de la foi sur la mort ; la croix de saint André, reconnaissable à sa forme en X, rappelant le supplice associé à la sainte dans la tradition hagiographique ; le livre d’heures, visible dans sa main gauche, signe de prière et de dévotion. Sainte-Eulalie et Sainte-Julie : l’histoire d’un double patronage. À l’origine, l’église aurait été dédiée à sainte Eulalie de Mérida seule. Selon la tradition chrétienne, sainte Julie aurait partagé sa foi et son martyre. Elle aurait été associée ultérieurement à son patronage par dévotion. Une cloche fondue en 1812, portant une dédicace aux deux saintes, atteste que leur culte commun existait déjà à cette date."}, {"key": "eglise-2", "title": "Le bénitier en marbre rose", "question": "Quelle date est gravée sur le bénitier ?", "choices": ["1716", "1698", "1812"], "answer": 0, "reading": "Repère deux. Le bénitier en marbre rose. Dès l’entrée de l’église, le visiteur découvre un bénitier en marbre rose de Villefranche, portant la date de 1716 et une inscription latine gravée dans la pierre : « Omnes ad quos pervenit aqua ista salvi facti sunt », c’est-à-dire : « Tous ceux auxquels cette eau est parvenue ont été sauvés. » Cette phrase est tirée de l’ancienne pascale Vidi aquam et s’inspire du livre du prophète Ézéchiel, au chapitre 47. Dans l’Ancien Testament, l’eau qui jaillit du Temple symbolise la vie, la guérison et le salut. Aujourd’hui, on peut y voir aussi la santé, mais le mot salut dépasse la seule santé physique : il exprime également une délivrance spirituelle. Reposé sur un fût de marbre et une base sculptée, ce bénitier marque le geste traditionnel de l’eau bénite à l’entrée du sanctuaire. Il rappelle que l’eau vient à l’être humain : elle purifie, accueille et accompagne. Une eau qui accueille, purifie et symbolise la vie."}, {"key": "eglise-3", "title": "La chapelle du Baptême de Jésus", "question": "Sous quelle forme l’Esprit Saint se manifeste-t-il lors du baptême de Jésus ?", "choices": ["Une flamme", "Une colombe", "Une étoile"], "answer": 1, "reading": "Repère trois. La chapelle du Baptême de Jésus. Saint Jean-Baptiste occupe une place essentielle dans la tradition chrétienne. Ses parents, Zacharie et Élisabeth, étaient âgés et n’avaient jamais eu d’enfant. Alors que Zacharie officiait dans le Temple, l’ange Gabriel lui annonça qu’Élisabeth donnerait naissance à un fils nommé Jean. Incrédule, Zacharie perdit l’usage de la parole jusqu’à la naissance de l’enfant. À la naissance de Jean, il retrouva miraculeusement la parole et rendit grâce à Dieu. Jean devint le Précurseur, celui qui prépare les chemins du Seigneur. Devenu adulte, il mena une vie de prière, d’austérité et de pénitence dans le désert. Il appelait les foules à se convertir et baptisait dans les eaux du Jourdain. Il reconnut en Jésus le Messie attendu et le baptisa. Lors de ce baptême, l’Esprit Saint se manifesta sous la forme d’une colombe, marquant le début de la vie publique de Jésus. Jean annonçait la vérité avec courage et dénonça l’union d’Hérode avec Hérodiade. Il fut emprisonné puis décapité sur ordre d’Hérode. Selon le récit évangélique, sa tête fut présentée sur un plateau à Salomé, fille d’Hérodiade. Dans l’angle droit de la chapelle se trouvent les fonts baptismaux. Jusqu’au vingtième siècle, les baptêmes se pratiquaient au fond de l’église."}, {"key": "eglise-4", "title": "Le retable de Saint Antoine", "question": "À quels animaux saint Antoine prêche-t-il à Rimini, selon le récit présenté ?", "choices": ["Aux oiseaux", "Aux moutons", "Aux poissons"], "answer": 2, "reading": "Repère quatre. Le retable de Saint Antoine. Cette œuvre du sculpteur Joseph Sunyer met en scène saint Antoine de Padoue et plusieurs épisodes associés à ses miracles. Né à Lisbonne en 1195, Fernand Martins entre dans l’ordre des franciscains et prend le nom d’Antoine. Grand prédicateur, confesseur et missionnaire, il intervient dans le nord de l’Italie et le sud de la France, et sa renommée le suit partout. Il prie le rosaire et voue une grande dévotion à Marie. La dernière année de sa vie, à trente-six ans, épuisé et souffrant, il se rend en ermite vers Padoue. Le propriétaire du lieu le voit converser avec un très bel enfant. Antoine lui révèle qu’il s’agit de Jésus-Enfant. Le retable rappelle aussi trois miracles. À Rimini, saint Antoine prêche aux poissons, qui sortent de l’eau et l’écoutent, signe de l’universalité de son message. Une mule refuse de manger pendant trois jours puis s’agenouille devant l’hostie consacrée, reconnaissant la présence réelle de Jésus dans l’eucharistie. Enfin, un jeune homme qui s’est coupé le pied le voit miraculeusement réuni à sa jambe après la prière d’Antoine."}, {"key": "eglise-5", "title": "Le retable de Saint Sébastien", "question": "Qui découvre que Sébastien est encore vivant et le soigne ?", "choices": ["Irène", "Élisabeth", "Julie"], "answer": 0, "reading": "Repère cinq. Le retable de Saint Sébastien, un soldat devenu témoin du Christ. Ce retable est réalisé par l’atelier du sculpteur Thierry Paris, surnommé « le maître d’Espira ». Saint Sébastien naît à Narbonne vers 250. Centurion dans l’armée romaine, il se convertit au christianisme et aide les chrétiens persécutés. Il va en secret dans les prisons réconforter ceux qui doivent subir le martyre. L’empereur Dioclétien l’apprend et envoie ses archers l’attacher à un arbre et le transpercer de flèches. La veuve Irène demande son corps pour l’inhumer chrétiennement. Elle découvre que Sébastien est encore vivant et le soigne. Cette scène est représentée au centre du retable. Sébastien mourra martyr quelque temps après, sur ordre de l’empereur, et son corps sera déposé dans les catacombes. Depuis des siècles, saint Sébastien est invoqué pour protéger les populations contre la peste, les épidémies et les maladies transmissibles. Il est aussi regardé comme un intercesseur pour ceux qui souffrent dans leur corps, dans l’épreuve ou dans la maladie. Par son martyre, il demeure un exemple de foi, de fidélité et de courage face à la souffrance."}];
+const byId = id => document.getElementById(id);
+const routeButtons = document.querySelectorAll('[data-route]');
+const website = 'https://cheminsoubliesduconflent.github.io/les-chemins-du-patrimoine/index.html';
+const labels = { village: 'du village', eglise: 'de l’église' };
+let route = 'village';
+let selected = 1;
+let solved = new Set();
+let missed = new Set();
+const stateKey = 'marquixanes-quiz-v2';
+try {
+  const saved = JSON.parse(localStorage.getItem(stateKey) || '{}');
+  solved = new Set(saved.solved || []);
+  missed = new Set(saved.missed || []);
+} catch {}
+function saveState() {
+  try {
+    localStorage.setItem(stateKey, JSON.stringify({ solved: [...solved], missed: [...missed] }));
+  } catch {}
+}
+function routeDone(which) {
+  const routeItems = items.filter(item => item.key.startsWith(which + '-'));
+  return routeItems.length > 0 && routeItems.every(item => solved.has(item.key));
+}
+function routeScore(which) {
+  return items.filter(item => item.key.startsWith(which + '-') && solved.has(item.key) && !missed.has(item.key)).length;
+}
+function updateFinalScore() {
+  const villageDone = routeDone('village');
+  const egliseDone = routeDone('eglise');
+  const villageScore = routeScore('village');
+  const egliseScore = routeScore('eglise');
+  let message = '';
+  if (villageDone) {
+    message = 'Score final du quiz du village : ' + villageScore + '/5.';
+  }
+  if (egliseDone) {
+    message += (message ? ' ' : '') + 'Score final du quiz de l’église : ' + egliseScore + '/5.';
+  }
+  if (villageDone && egliseDone) {
+    const total = villageScore + egliseScore;
+    message += ' Score total : ' + total + '/10.';
+    message += total === 10
+      ? ' Bravo ! Vous gagnez, au choix, un livret du village ou de l’église, à offrir à un ami ou à un proche.'
+      : ' Pas de livret cette fois ! Recommencez les deux quiz pour tenter à nouveau d’obtenir 10/10.';
+  } else if (villageDone) {
+    message += ' Le quiz de l’église est maintenant débloqué.';
+  }
+  byId('finalScore').textContent = message;
+  byId('restart').hidden = !(villageDone && egliseDone);
+}
+function currentItem() {
+  return items.find(item => item.key === route + '-' + selected);
+}
+function showProgress() {
+  const count = items.filter(item => item.key.startsWith(route + '-') && solved.has(item.key)).length;
+  const score = routeScore(route);
+  byId('progress').textContent = 'Repères réussis : ' + count + '/5 · Score provisoire : ' + score + '/5';
+  for (const button of routeButtons) {
+    const locked = button.dataset.route === 'eglise' && !routeDone('village');
+    button.disabled = locked;
+    const routeTitle = button.dataset.route === 'village' ? 'Quiz du village' : 'Quiz de l’église';
+    const routeHint = button.dataset.route === 'village' ? '5 questions · commencez ici' : (locked ? 'Débloqué après le quiz du village' : '5 questions · parcours débloqué');
+    button.innerHTML = '<strong>' + routeTitle + '</strong><small>' + routeHint + '</small>';
+  }
+  updateFinalScore();
+  const buttons = [];
+  for (let number = 1; number <= 5; number++) {
+    const button = document.createElement('button');
+    const done = solved.has(route + '-' + number);
+    button.type = 'button';
+    button.textContent = 'Repère ' + number + (done ? ' ✓' : '');
+    if (done) button.setAttribute('aria-label', 'Repère ' + number + ', réussi');
+    button.setAttribute('aria-pressed', String(number === selected));
+    button.onclick = () => { selected = number; render(); byId('title').focus(); };
+    buttons.push(button);
+  }
+  byId('markers').replaceChildren(...buttons);
+  return count;
+}
+function render() {
+  if (route === 'eglise' && !routeDone('village')) route = 'village';
+  const item = currentItem();
+  for (const button of routeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.route === route));
+  }
+  showProgress();
+  byId('title').textContent = item.title;
+  byId('details').open = false;
+  byId('reading').textContent = item.reading.replace(/^Repère [^.]+\. /, '');
+  byId('source').href = website + '#' + route + '/repere-' + selected;
+  byId('question').textContent = item.question;
+  const done = solved.has(item.key);
+  byId('choices').replaceChildren(...item.choices.map((choice, index) => {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'answer';
+    input.value = index;
+    input.required = true;
+    input.disabled = done;
+    input.checked = done && index === item.answer;
+    label.append(input, choice);
+    return label;
+  }));
+  byId('submit').disabled = done;
+  byId('feedback').textContent = done ? 'Ce repère est réussi.' : '';
+}
+for (const button of routeButtons) {
+  button.onclick = () => { route = button.dataset.route; selected = 1; render(); };
+}
+byId('submit').onclick = () => {
+  const chosen = byId('choices').querySelector('input:checked');
+  const answer = chosen ? chosen.value : null;
+  const item = currentItem();
+  if (answer === null) {
+    byId('feedback').textContent = 'Sélectionnez une réponse, puis cliquez sur « Valider ma réponse ».';
+    return;
+  }
+  if (solved.has(item.key)) return;
+  if (Number(answer) !== item.answer) {
+    missed.add(item.key);
+    saveState();
+    showProgress();
+    byId('feedback').textContent = 'Ce n’est pas la bonne réponse. Vous pouvez réessayer, mais ce repère ne rapportera pas de point.';
+    return;
+  }
+  const firstTry = !missed.has(item.key);
+  solved.add(item.key);
+  saveState();
+  for (const input of byId('choices').querySelectorAll('input')) input.disabled = true;
+  byId('submit').disabled = true;
+  const count = showProgress();
+  const pointMessage = firstTry
+    ? 'Oui, gagné ! Vous marquez 1 point.'
+    : 'Oui, bonne réponse ! Mais ce repère ne rapporte pas de point, car vous aviez déjà essayé.';
+  byId('feedback').textContent = count === 5
+    ? pointMessage + ' Score final du quiz ' + labels[route] + ' : ' + routeScore(route) + '/5.'
+    : pointMessage + ' Score provisoire : ' + routeScore(route) + '/5. Choisissez un autre repère pour continuer.';
+};
+byId('restart').onclick = () => {
+  solved.clear();
+  missed.clear();
+  saveState();
+  route = 'village';
+  selected = 1;
+  byId('feedback').textContent = 'Les deux quiz ont été réinitialisés. Bonne chance pour obtenir 10/10 !';
+  render();
+};
+render();
+</script>
+</body>
+</html>
