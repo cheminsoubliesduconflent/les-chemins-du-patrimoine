@@ -39,7 +39,149 @@ footer{text-align:center;color:#65574b;font-size:.88rem;margin:1.2rem 0}.sr-only
   <div class="ribbon" aria-label="Fabrication de l’édition"><span>1 — Cartes, plans et récits</span><span>2 — Version numérique HTML</span><span>3 — Deux livrets PDF</span>
   <div class="toolbar-group"><button id="exportBtn">Enregistrer l’édition</button><button id="importBtn">Ouvrir une édition</button><button id="shareBtn">Partager le fichier</button><input id="importFile" class="file-input" type="file" accept="application/json,.json" aria-label="Choisir un fichier d’édition"></div>
 </div>
-</header><nav class="toolbar switcher"><button id="digitalVillageTab">Village</button><button id="digitalEgliseTab">Église</button><button data-print="village">Enregistrer le livret Village en PDF</button><button data-print="eglise">Enregistrer le livret Église en PDF</button></nav><h2 id="digitalRouteTitle"></h2><div class="qr-print"><figure id="qrVillageBox"><div id="qrVillage"></div><figcaption class="qr-caption">QR code — parcours Village</figcaption></figure><figure id="qrEgliseBox"><div id="qrEglise"></div><figcaption class="qr-caption">QR code — parcours Église</figcaption></figure></div><div class="map" id="digitalMapRegion"><div id="digitalOsmMap"></div><div id="digitalImageWrap" hidden><div id="digitalMapImage"></div></div><div id="digitalNoMap" class="no-map" hidden>Carte ou plan non renseigné.</div></div><section id="digitalVillage" class="paper"><div id="digitalVillageStops" class="stops"></div></section><section id="digitalEglise" class="paper" hidden><div id="digitalEgliseStops" class="stops"></div></section><footer>Les Chemins Oubliés du Conflent — Mémoire, patrimoine, transmission</footer></main><script type="application/json" id="editionData">'+embedded+'</scr'+'ipt><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">'+'</scr'+'ipt><script>('+digitalRuntime.toString()+')();'+'</scr'+'ipt></body></html>';
+</header>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div class="workspace">
+  <section class="panel" aria-labelledby="routeHeading">
+    <h2 id="routeHeading">Mon édition patrimoniale</h2>
+    <div class="route-title"><label for="routeName">Titre de l’édition</label><input id="routeName" type="text" maxlength="100" placeholder="Ex. Les chemins du patrimoine de…"></div>
+    <div class="form-grid">
+      <div><label for="mapLabel">Village ou lieu</label><input id="mapLabel" type="text" maxlength="100" placeholder="Ex. Marquixanes"></div>
+    </div>
+    <div class="edition-tabs" role="tablist" aria-label="Choisir le parcours à éditer"><button id="villageTab" class="primary" type="button" role="tab" aria-selected="true">Village · Carte</button><button id="egliseTab" type="button" role="tab" aria-selected="false">Église · Plan</button></div>
+    <div class="map-meta"><span id="stopCount">0 repère</span><span>Numérotation automatique dans le parcours sélectionné</span></div>
+    <div class="stops" id="stops" aria-live="polite"></div>
+    <section class="editor" id="editor" hidden aria-labelledby="editorTitle">
+      <h2 id="editorTitle">Ajouter une étape</h2>
+      <div class="form-grid">
+        <div class="wide"><label for="stopTitle">Titre du repère</label><input id="stopTitle" type="text" maxlength="120" placeholder="Église, porte ancienne, retable, belvédère…"></div>
+        <div class="wide"><label for="photo">Image du repère</label><input id="photo" type="file" accept="image/*"><p class="help">Ajoutez la photographie ou l’illustration préparée pour ce repère.</p><img id="photoPreview" class="photo-preview" alt="Aperçu de l’image du repère" hidden></div>
+        <div class="wide"><label for="textFr">Texte du repère — Français</label><textarea id="textFr" maxlength="6000" placeholder="Histoire, description et éléments de découverte destinés au visiteur…"></textarea></div>
+        <div class="wide"><label for="textCa">Text del punt — Català</label><textarea id="textCa" maxlength="6000" placeholder="Text en català…"></textarea></div>
+        <div class="wide"><label for="textEs">Texto del punto — Español</label><textarea id="textEs" maxlength="6000" placeholder="Texto en español…"></textarea></div>
+        <div class="wide"><label for="textEn">Point text — English</label><textarea id="textEn" maxlength="6000" placeholder="English text…"></textarea></div>
+        <div class="wide"><label for="sourceText">Sources et documentation</label><textarea id="sourceText" maxlength="2500" placeholder="Références, témoignages ou crédits d’image…"></textarea></div>
+        <div class="wide"><label for="extraInfo">Complément éditorial</label><textarea id="extraInfo" maxlength="1500" placeholder="Dates, noms ou informations complémentaires…"></textarea></div>
+        <fieldset class="wide"><legend>Audios associés : adresse ou chemin du fichier</legend><div class="form-grid"><div><label for="audioFr">Français</label><input id="audioFr" type="text" placeholder="audio/repere-01-fr.mp3"></div><div><label for="audioCa">Català</label><input id="audioCa" type="text" placeholder="audio/repere-01-ca.mp3"></div><div><label for="audioEn">English</label><input id="audioEn" type="text" placeholder="audio/repere-01-en.mp3"></div><div><label for="audioEs">Español</label><input id="audioEs" type="text" placeholder="audio/repere-01-es.mp3"></div></div><p class="help">Les liens ou chemins restent associés au repère pour les intégrer à l’édition publiée.</p></fieldset>
+      </div>
+      <div class="editor-actions"><button class="primary" id="saveStop">Enregistrer cette étape</button><button id="cancelEdit">Annuler</button></div>
+    </section>
+  </section>
+  <section class="panel" aria-labelledby="mapHeading">
+    <h2 id="mapHeading">Carte du village</h2>
+    <p class="help" id="mapDescription">Ajoutez la carte du village qui servira de base à votre édition. Touchez ensuite l’image pour placer chaque repère.</p>
+    <div class="map-tools"><button class="small" id="osmMode" type="button">Carte OpenStreetMap</button><button class="small" id="imageMode" type="button">Carte statique / plan</button><button class="small" id="findPlace" type="button">Centrer sur le lieu</button><label id="mapFileLabel" class="button small" for="mapFile">+ Importer une carte ou un plan</label><input id="mapFile" class="file-input" type="file" accept="image/*"><button class="small" id="removeMap" hidden>Retirer l’image</button></div><p class="help">Pour le livret PDF, importez une carte statique dont la licence autorise l’impression et la diffusion. Le fond OSM standard sert à la consultation connectée et ne peut pas être téléchargé hors ligne.</p><div class="map-wrap" id="mapWrap"><div id="osmMap" aria-label="Carte OpenStreetMap du village"></div><div class="map-empty" id="mapEmpty" hidden>Ajoutez le plan de visite de l’église pour y placer les repères numérotés.</div><div class="plan-stage" id="planStage" hidden></div></div>
+    <p class="help" id="mapInstruction">Sélectionnez un repère, puis touchez son emplacement sur la carte.</p>
+    <section class="qr-panel" aria-labelledby="qrHeading">
+      <h3 id="qrHeading">QR code de la version numérique</h3>
+      <label for="digitalUrl">Adresse de cette version (après publication)</label>
+      <input id="digitalUrl" type="url" placeholder="https://…">
+      <p class="help">Quand la page numérique est publiée, collez son adresse ici pour préparer le QR code du livret.</p>
+      <div class="qr-row"><div id="qrCode" aria-label="Aperçu du QR code"></div><button id="downloadQr" class="small" type="button">Télécharger le QR code</button></div>
+    </section>
+    <p class="share-note">Votre édition est conservée sur cet appareil. Téléchargez le fichier de travail pour le rouvrir ailleurs ou transmettre la maquette à l’équipe.</p>
+  </section>
+</div>
+<section id="printEdition" class="print-edition" hidden aria-live="polite"></section>
+<footer>Une carte, des repères, des récits et des voix — Les Chemins Oubliés du Conflent</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>(()=>{
+  const STORE="patrimoine-bout-des-doigts-v1";
+  const $=id=>document.getElementById(id);
+  const blankRoute=()=>({mapImage:"",mapCenter:{lat:42.64,lng:2.48},mapZoom:16,mapMode:"image",stops:[]});
+  const fresh=()=>({title:"",placeName:"",routes:{village:{...blankRoute(),mapMode:"osm"},eglise:blankRoute()}});
+  const normalize=d=>{
+    const out={...fresh(),...d};
+    if(d.routes?.village&&d.routes?.eglise){out.routes={village:{...blankRoute(),...d.routes.village},eglise:{...blankRoute(),...d.routes.eglise}};if(!d.routes.village.mapMode)out.routes.village.mapMode=d.routes.village.mapImage?"image":"osm";}
+    else{out.routes.village={...blankRoute(),mapImage:d.mapImage||"",mapMode:d.mapImage?"image":"osm",stops:Array.isArray(d.stops)?d.stops:[]};out.routes.eglise=blankRoute();}
+    for(const r of Object.values(out.routes))r.stops=r.stops.map(s=>({...s,id:s.id||String(Date.now()+Math.random())}));
+    return out;
+  };
+  let data=fresh(),activeRoute="village",editing=null,draftPhoto="",selected=null;
+  try{const saved=JSON.parse(localStorage.getItem(STORE)||"null");if(saved)data=normalize(saved);}catch{}
+  const route=()=>data.routes[activeRoute];
+  const routeLabel=()=>activeRoute==="village"?"Village":"Église";
+  function compactImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const scale=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL("image/jpeg",.82));};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("image"));};img.src=url;});}
+  const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(data));$("status").textContent="Édition enregistrée sur cet appareil.";}catch{$("status").textContent="Le stockage de cet appareil est plein. Téléchargez le fichier de travail.";}};
+  const short=s=>String(s||"").trim().slice(0,180);
+  function syncFields(){
+    $("routeName").value=data.title||"";$("mapLabel").value=data.placeName||"";$("findPlace").href="https://www.openstreetmap.org/search?query="+encodeURIComponent(data.placeName||"");$("findPlace").href="https://www.openstreetmap.org/search?query="+encodeURIComponent(data.placeName||"");$("findPlace").href="https://www.openstreetmap.org/search?query="+encodeURIComponent(data.placeName||"");$("findPlace").href="https://www.openstreetmap.org/search?query="+encodeURIComponent(data.placeName||"");
+    $("villageTab").classList.toggle("primary",activeRoute==="village");$("egliseTab").classList.toggle("primary",activeRoute==="eglise");
+    $("villageTab").setAttribute("aria-selected",String(activeRoute==="village"));$("egliseTab").setAttribute("aria-selected",String(activeRoute==="eglise"));
+  }
+  function render(){
+    const items=route().stops,village=activeRoute==="village";
+    $("routeHeading").textContent="Parcours "+routeLabel();
+    $("stopCount").textContent=`${items.length} ${items.length===1?"repère":"repères"}`;
+    const host=$("stops");host.replaceChildren();
+    if(!items.length){const empty=document.createElement("p");empty.className="empty";empty.textContent=`Ajoutez le premier repère du parcours ${routeLabel()} : titre, image, récit, sources et audios.`;host.append(empty);}
+    items.forEach((s,i)=>{
+      const card=document.createElement("article");card.className="stop";card.dataset.id=s.id;
+      const num=document.createElement("div");num.className="num";num.textContent=String(i+1);
+      const body=document.createElement("div");
+      const title=document.createElement("h3");title.textContent=s.title||`Repère ${i+1}`;body.append(title);
+      if(s.photo){const img=document.createElement("img");img.className="thumb";img.src=s.photo;img.alt="Illustration du repère "+(s.title||i+1);body.append(img);}
+      const note=short(s.textFr||s.words);if(note){const p=document.createElement("p");p.textContent=note;body.append(p);}
+      for(const [lang,src] of [["Français",s.audioFr],["Català",s.audioCa],["English",s.audioEn],["Español",s.audioEs]])if(src){const line=document.createElement("p");line.append(document.createTextNode("Audio · "+lang+" "));const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=src;line.append(audio);body.append(line);}
+      const acts=document.createElement("div");acts.className="stop-actions";
+      [["Positionner",()=>{selected=s.id;render();$("mapInstruction").textContent=`Touchez ${village?"la carte":"le plan"} pour placer le repère ${i+1}.`;$("mapWrap").scrollIntoView({behavior:"smooth",block:"center"});}], ["Modifier",()=>openEditor(s.id)], ["↑",()=>move(i,-1)], ["↓",()=>move(i,1)], ["Supprimer",()=>removeStop(s.id)]].forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.className="small"+(label==="Supprimer"?" danger":"");b.textContent=label;b.setAttribute("aria-label",label+" le repère "+(i+1));b.onclick=fn;acts.append(b);});
+      card.append(num,body,acts);if(selected===s.id)card.style.borderColor="var(--red)";host.append(card);
+    });
+    renderMap();
+  }
+  let villageMap=null,villagePins=null;
+  function ensureVillageMap(){
+    if(villageMap||!window.L)return;
+    villageMap=L.map("osmMap",{scrollWheelZoom:true}).setView([42.64,2.48],16);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(villageMap);
+    villagePins=L.layerGroup().addTo(villageMap);
+    villageMap.on("click",e=>{if(activeRoute!=="village")return;if(!selected){$("status").textContent="Sélectionnez d’abord un repère à positionner.";return;}const stop=route().stops.find(x=>x.id===selected);if(!stop)return;stop.lat=e.latlng.lat;stop.lng=e.latlng.lng;save();render();$("status").textContent="Le repère a été placé sur la carte OpenStreetMap.";});
+    villageMap.on("moveend",()=>{if(activeRoute!=="village")return;const c=villageMap.getCenter();route().mapCenter={lat:c.lat,lng:c.lng};route().mapZoom=villageMap.getZoom();try{localStorage.setItem(STORE,JSON.stringify(data));}catch{}});
+  }
+  function renderMap(){
+    const r=route(),village=activeRoute==="village",useOsm=village&&r.mapMode==="osm";
+    $("mapHeading").textContent=village?(useOsm?"Carte OpenStreetMap du village":"Carte statique du village"):"Plan de visite de l’église";
+    $("mapDescription").textContent=useOsm?"Déplacez et zoomez la carte pour trouver le village. Sélectionnez un repère puis cliquez sur son emplacement.":village?"Importez une carte statique ou une copie de carte OpenStreetMap, puis placez les repères dessus.":"Importez le schéma ou le plan de visite de l’église, puis sélectionnez un repère et cliquez à son emplacement.";
+    $("mapInstruction").textContent=useOsm?"OpenStreetMap affiche son attribution en bas de carte. Pour une carte statique importée, gardez lisible la mention © OpenStreetMap contributors si elle figure sur votre copie.":"Sélectionnez un repère, puis cliquez à son emplacement sur l’image.";
+    $("osmMap").hidden=!useOsm;$("findPlace").hidden=!useOsm;$("osmMode").hidden=!village;$("imageMode").hidden=!village;$("mapFileLabel").hidden=useOsm;$("mapEmpty").hidden=useOsm||Boolean(r.mapImage);$("planStage").hidden=useOsm||!r.mapImage;$("removeMap").hidden=useOsm||!r.mapImage;
+    $("osmMode").classList.toggle("primary",useOsm);$("imageMode").classList.toggle("primary",village&&!useOsm);
+    if(useOsm){ensureVillageMap();if(villageMap){const c=r.mapCenter||{lat:42.64,lng:2.48};if(Math.abs(villageMap.getCenter().lat-c.lat)>.00001||Math.abs(villageMap.getCenter().lng-c.lng)>.00001||villageMap.getZoom()!==(r.mapZoom||16))villageMap.setView([c.lat,c.lng],r.mapZoom||16,{animate:false});villageMap.invalidateSize();villagePins.clearLayers();r.stops.forEach((s,i)=>{if(!Number.isFinite(s.lat)||!Number.isFinite(s.lng))return;const icon=L.divIcon({className:"",html:'<span class="leaflet-pin'+(selected===s.id?' selected':'')+'">'+(i+1)+'</span>',iconSize:[32,32],iconAnchor:[16,16]});L.marker([s.lat,s.lng],{icon,title:s.title||("Repère "+(i+1))}).addTo(villagePins).on("click",e=>{L.DomEvent.stopPropagation(e);selected=s.id;render();});});}}
+    else{const stage=$("planStage");stage.replaceChildren();if(r.mapImage){const im=document.createElement("img");im.className="plan-image";im.src=r.mapImage;im.alt=(data.placeName||"Lieu")+(village?" - carte du village":" - plan de visite de l’église");stage.append(im);im.onload=()=>renderPlanPins(stage,r);stage.onclick=e=>{if(!selected||e.target!==im)return;const rect=stage.getBoundingClientRect(),stop=r.stops.find(x=>x.id===selected);if(!stop)return;stop.x=(e.clientX-rect.left)/rect.width*100;stop.y=(e.clientY-rect.top)/rect.height*100;save();render();$("status").textContent="Le repère a été placé sur l’image.";};renderPlanPins(stage,r);}}
+  }
+  function renderPlanPins(stage,r){stage.querySelectorAll(".plan-pin").forEach(x=>x.remove());r.stops.forEach((s,i)=>{if(s.x==null||s.y==null)return;const b=document.createElement("button");b.type="button";b.className="plan-pin";b.style.left=s.x+"%";b.style.top=s.y+"%";b.textContent=String(i+1);b.title=s.title||("Repère "+(i+1));b.setAttribute("aria-current",String(selected===s.id));b.onclick=e=>{e.stopPropagation();selected=s.id;render();};stage.append(b);});}
+  function openEditor(id=null){
+    editing=id;const old=route().stops.find(s=>s.id===id)||{};draftPhoto=old.photo||"";
+    $("editorTitle").textContent=id?"Modifier le repère":"Ajouter un repère";$("stopTitle").value=old.title||"";$("textFr").value=old.textFr||old.words||"";$("textCa").value=old.textCa||"";$("textEs").value=old.textEs||"";$("textEn").value=old.textEn||"";$("sourceText").value=old.source||"";$("extraInfo").value=old.info||"";
+    for(const lang of ["Fr","Ca","En","Es"])$("audio"+lang).value=old["audio"+lang]||"";
+    $("photo").value="";$("photoPreview").src=draftPhoto;$("photoPreview").hidden=!draftPhoto;$("editor").hidden=false;$("editor").scrollIntoView({behavior:"smooth",block:"center"});$("stopTitle").focus();
+  }
+  function closeEditor(){editing=null;draftPhoto="";$("editor").hidden=true;$("photo").value="";}
+  function saveStop(){
+    const title=$("stopTitle").value.trim();if(!title){$("stopTitle").focus();$("status").textContent="Donnez un titre à ce repère pour l’enregistrer.";return;}
+    const id=editing||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now()));const old=route().stops.find(s=>s.id===id)||{};
+    const item={...old,id,title,photo:draftPhoto,textFr:$("textFr").value.trim(),textCa:$("textCa").value.trim(),textEs:$("textEs").value.trim(),textEn:$("textEn").value.trim(),source:$("sourceText").value.trim(),info:$("extraInfo").value.trim(),audioFr:$("audioFr").value.trim(),audioCa:$("audioCa").value.trim(),audioEn:$("audioEn").value.trim(),audioEs:$("audioEs").value.trim(),x:old.x??null,y:old.y??null};
+    if(editing)route().stops=route().stops.map(s=>s.id===id?item:s);else{route().stops.push(item);selected=id;}closeEditor();save();render();
+  }
+  function move(i,delta){const items=route().stops,j=i+delta;if(j<0||j>=items.length)return;[items[i],items[j]]=[items[j],items[i]];save();render();}
+  function removeStop(id){route().stops=route().stops.filter(s=>s.id!==id);if(selected===id)selected=null;save();render();}
+  function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+  function digitalRuntime(){
+    const d=JSON.parse(document.getElementById("editionData").textContent),$=id=>document.getElementById(id);let active="village",map=null,pins=null;
+    $("digitalTitle").textContent=d.title||"Les Chemins du Patrimoine";$("digitalPlace").textContent=d.placeName||"Édition patrimoniale";
+    function createRouteQrs(){if(location.protocol==="file:")return;const base=location.href.split("?")[0].split("#")[0];const add=()=>{if(!window.QRCode)return;new QRCode($("qrVillage"),{text:base+"?route=village",width:110,height:110,colorDark:"#30251d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});new QRCode($("qrEglise"),{text:base+"?route=eglise",width:110,height:110,colorDark:"#30251d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});};if(window.QRCode)add();else{const script=document.createElement("script");script.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";script.onload=add;document.head.append(script);}}createRouteQrs();
+    function ensureMap(){if(map||!window.L)return;map=L.map("digitalOsmMap").setView([42.64,2.48],16);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);pins=L.layerGroup().addTo(map);}
+    function show(key){active=key;const r=d.routes[key],village=key==="village",useOsm=village&&r.mapMode==="osm";$("digitalVillage").hidden=!village;$("digitalEglise").hidden=village;$("digitalVillageTab").classList.toggle("active",village);$("digitalEgliseTab").classList.toggle("active",!village);$("digitalRouteTitle").textContent=(village?"Village":"Église")+(d.placeName?" de "+d.placeName:"");$("digitalOsmMap").hidden=!useOsm;$("digitalImageWrap").hidden=useOsm||!r.mapImage;$("digitalNoMap").hidden=useOsm||Boolean(r.mapImage);$("digitalMapImage").replaceChildren();
+      if(useOsm){ensureMap();if(map){const c=r.mapCenter||{lat:42.64,lng:2.48};map.setView([c.lat,c.lng],r.mapZoom||16,{animate:false});map.invalidateSize();pins.clearLayers();r.stops.forEach((s,i)=>{if(!Number.isFinite(s.lat)||!Number.isFinite(s.lng))return;const icon=L.divIcon({className:"",html:'<span class="pin">'+(i+1)+'</span>',iconSize:[32,32],iconAnchor:[16,16]});L.marker([s.lat,s.lng],{icon,title:s.title||("Repère "+(i+1))}).addTo(pins);});}}
+      else if(r.mapImage){const stage=document.createElement("div");stage.className="imageStage";const im=document.createElement("img");im.src=r.mapImage;im.alt=(d.placeName||"")+(village?" carte du village":" plan de l’église");stage.append(im);r.stops.forEach((s,i)=>{if(s.x==null||s.y==null)return;const b=document.createElement("span");b.className="imagePin";b.style.left=s.x+"%";b.style.top=s.y+"%";b.textContent=String(i+1);stage.append(b);});$("digitalMapImage").append(stage);}
+      const list=$(village?"digitalVillageStops":"digitalEgliseStops");list.replaceChildren();r.stops.forEach((s,i)=>{const article=document.createElement("article");article.className="stop";const num=document.createElement("span");num.className="num";num.textContent=String(i+1);const title=document.createElement("h3");title.textContent=s.title||("Repère "+(i+1));article.append(num,title);if(s.photo){const img=document.createElement("img");img.className="photo";img.src=s.photo;img.alt=s.title||("Repère "+(i+1));article.append(img);}for(const [lang,label] of [["Fr","Français"],["Ca","Català"],["Es","Español"],["En","English"]]){const value=s["text"+lang]||(lang==="Fr"?s.words:"");if(value){const p=document.createElement("p");p.className="language";const strong=document.createElement("strong");strong.textContent=label+" — ";p.append(strong,document.createTextNode(value));article.append(p);}if(s["audio"+lang]){const p=document.createElement("p"),a=document.createElement("audio");a.controls=true;a.preload="none";a.src=s["audio"+lang];p.append(document.createTextNode("Audio "+label+" : "),a);article.append(p);}}if(s.info){const p=document.createElement("p");p.textContent=s.info;article.append(p);}if(s.source){const p=document.createElement("p");p.className="source";p.textContent="Sources : "+s.source;article.append(p);}list.append(article);});}
+    $("digitalVillageTab").onclick=()=>show("village");$("digitalEgliseTab").onclick=()=>show("eglise");document.querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>{const k=b.dataset.print;if(k==="village"&&d.routes.village.mapMode==="osm"){alert("Pour créer le PDF Village, choisissez d’abord une carte statique dont la licence autorise l’impression et la diffusion.");return;}document.body.dataset.print=k;show(k);setTimeout(()=>window.print(),300);});window.onafterprint=()=>{delete document.body.dataset.print;};const initial=new URLSearchParams(location.search).get("route");show(initial==="eglise"?"eglise":"village");
+  }
+  function createDigitalEdition(){
+    const safe=(data.title||data.placeName||"edition-patrimoine").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"edition-patrimoine";
+    const embedded=JSON.stringify(data).replace(/</g,"\\u003c");
+    const style='body{margin:0;background:#efe2c7;color:#30251d;font:16px/1.55 system-ui, sans-serif}main{max-width:980px;margin:1rem auto;padding:1rem}.paper{background:#fff8e8;border:2px solid #7c2d26;border-radius:14px;padding:1rem;box-shadow:inset 0 0 0 4px #c59b4d44}h1,h2,h3{font-family:Georgia,serif;color:#7c2d26}.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}button{font:inherit;padding:.65rem .9rem;border:1px solid #c59b4d;border-radius:8px;background:#fff8e8;cursor:pointer}.active{background:#7c2d26;color:white}.map{position:relative;height:min(60vh,480px);min-height:260px;overflow:hidden;border:1px solid #c59b4d;border-radius:8px;background:#f5ebd6;margin:.7rem 0}#digitalOsmMap{width:100%;height:100%}.imageStage{position:absolute;inset:0;display:grid;place-items:center}.imageStage img{max-width:100%;max-height:100%;object-fit:contain}.pin,.imagePin,.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#7c2d26;color:#fff;font-weight:800;border:2px solid white;box-shadow:0 1px 5px #0008}.imagePin{position:absolute;transform:translate(-50%,-50%)}.stops{display:grid;gap:.75rem}.stop{background:#fffdf7;border:1px solid #d5c29e;border-radius:10px;padding:.9rem;break-inside:avoid}.stop h3{display:inline-block;margin:.15rem .5rem}.photo{display:block;max-width:100%;max-height:330px;object-fit:contain;margin:.7rem auto}.language{white-space:pre-wrap}.source{font-size:.9em;color:#68594b}.credit{text-align:center;font-style:italic;color:#68594b}.qr-print{display:flex;justify-content:center;gap:2rem;text-align:center;margin:.5rem}.qr-print figure{margin:.25rem}.qr-print img{width:90px;height:90px}.qr-caption{font-size:.8rem}audio{max-width:100%}.no-map{padding:1rem;color:#68594b}footer{text-align:center;margin:1rem;color:#68594b}@media print{@page{size:A5 portrait;margin:13mm}body{background:white}main{width:auto;margin:0;padding:0}.toolbar{display:none!important}.paper{border:0;box-shadow:none;padding:0}.map{height:115mm;break-after:page}.stop{border:0;border-bottom:1px solid #c59b4d;border-radius:0;padding:.3rem 0}.photo{max-height:75mm}body[data-print="village"] #digitalEglise,body[data-print="eglise"] #digitalVillage{display:none!important}body[data-print] .switcher{display:none!important}body[data-print="village"] #qrEgliseBox,body[data-print="eglise"] #qrVillageBox{display:none!important}body[data-print] h1{font-size:20pt}body[data-print] .stop{break-inside:avoid}}';
+    const page='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe+' - édition numérique</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>'+style+'</style></head><body><main><header class="paper"><h1 id="digitalTitle"></h1><h2 id="digitalPlace"></h2><p>Parcours patrimonial numérique — village et église</p><p class="credit">Application conçue et réalisée par Serge Fabre</p></header><nav class="toolbar switcher"><button id="digitalVillageTab">Village</button><button id="digitalEgliseTab">Église</button><button data-print="village">Enregistrer le livret Village en PDF</button><button data-print="eglise">Enregistrer le livret Église en PDF</button></nav><h2 id="digitalRouteTitle"></h2><div class="qr-print"><figure id="qrVillageBox"><div id="qrVillage"></div><figcaption class="qr-caption">QR code — parcours Village</figcaption></figure><figure id="qrEgliseBox"><div id="qrEglise"></div><figcaption class="qr-caption">QR code — parcours Église</figcaption></figure></div><div class="map" id="digitalMapRegion"><div id="digitalOsmMap"></div><div id="digitalImageWrap" hidden><div id="digitalMapImage"></div></div><div id="digitalNoMap" class="no-map" hidden>Carte ou plan non renseigné.</div></div><section id="digitalVillage" class="paper"><div id="digitalVillageStops" class="stops"></div></section><section id="digitalEglise" class="paper" hidden><div id="digitalEgliseStops" class="stops"></div></section><footer>Les Chemins Oubliés du Conflent — Mémoire, patrimoine, transmission</footer></main><script type="application/json" id="editionData">'+embedded+'</scr'+'ipt><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">'+'</scr'+'ipt><script>('+digitalRuntime.toString()+')();'+'</scr'+'ipt></body></html>';
     download(safe+'-edition-numerique.html',page,'text/html;charset=utf-8');$("status").textContent="La page numérique a été créée. Ouvrez le fichier HTML : ses deux commandes permettent d’imprimer séparément les livrets Village et Église en PDF.";
   }
   let qrLibraryReady=false,qrLibraryLoading=false,qrPending=[];
