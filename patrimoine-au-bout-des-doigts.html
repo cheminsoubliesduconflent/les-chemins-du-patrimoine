@@ -11,6 +11,7 @@
 button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 main{width:min(100% - 1.2rem,74rem);margin:.7rem auto 2rem}header{text-align:center;padding:1rem .7rem .8rem;border-bottom:2px solid var(--gold)}
 .brand{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;color:var(--red);font:700 .88rem Georgia,serif;letter-spacing:.08em;text-transform:uppercase}.brand-mark{display:grid;place-items:center;width:2.6rem;height:2.6rem;border:2px solid var(--red);border-radius:50%;font-size:1.2rem}
+.credit{margin:.15rem auto .7rem!important;text-align:center;font-style:italic;font-size:.9rem;color:var(--muted)}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--red);line-height:1.15}h1{font-size:clamp(2rem,5vw,3.55rem);margin:.3rem 0}header p{max-width:51rem;margin:.5rem auto;color:#48392e;font-size:1.06rem}
 .ribbon{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:.8rem 0}.ribbon span{background:var(--aged);border:1px solid var(--red);border-radius:2rem;padding:.32rem .75rem;font-size:.88rem;font-weight:650}
 .toolbar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;justify-content:space-between;margin:1rem 0}.toolbar-group{display:flex;flex-wrap:wrap;gap:.5rem}button,.button{border:1px solid var(--gold);border-radius:.55rem;padding:.62rem .9rem;background:var(--paper);color:var(--ink);min-height:44px;font-weight:650}.primary{background:var(--red);border-color:var(--red);color:white}.quiet{background:transparent}.danger{color:#8c201b;border-color:#bc7e6f}.small{min-height:38px;padding:.4rem .65rem;font-size:.9rem}
@@ -28,7 +29,8 @@ footer{text-align:center;color:#65574b;font-size:.88rem;margin:1.2rem 0}.sr-only
 <header>
   <div class="brand"><span class="brand-mark" aria-hidden="true">?</span>Les Chemins du Patrimoine</div>
   <h1>Le patrimoine au bout des doigts</h1>
-  <p>Et si chaque visite devenait votre propre r�cit ? Photographiez, notez ce qui vous touche, rassemblez vos d�couvertes et composez un parcours � partager.</p>
+  <p>Et si chaque visite devenait votre r�cit ? Photographiez, notez ce qui vous touche, rassemblez vos d�couvertes et composez un parcours � partager.</p>
+  <p class="credit">Conception : Serge Fabre - � d�cembre 2026</p>
   <div class="ribbon" aria-label="Les �tapes de cr�ation"><span>1 � Je d�couvre</span><span>2 � Je raconte</span><span>3 � Je partage</span></div>
 </header>
 <div class="toolbar">
@@ -41,7 +43,7 @@ footer{text-align:center;color:#65574b;font-size:.88rem;margin:1.2rem 0}.sr-only
     <h2 id="routeHeading">Mon parcours de visite</h2>
     <div class="route-title"><label for="routeName">Le titre de mon souvenir</label><input id="routeName" type="text" maxlength="100" placeholder="Ex. Une matin�e dans le vieux village"></div>
     <div class="form-grid">
-      <div><label for="placeType">Type de lieu</label><select id="placeType"><option>Village</option><option>�glise</option><option>Mus�e</option><option>Lieu de vacances</option><option>Monument</option><option>Autre lieu remarquable</option></select></div>
+      <div><label for="placeType">�dition du parcours</label><select id="placeType"><option value="Village">Village - carte interactive</option><option value="�glise">�glise - plan de visite</option><option value="Mus�e">Mus�e - plan de visite</option><option value="Lieu de vacances">Lieu de vacances</option><option value="Monument">Monument</option><option value="Autre lieu remarquable">Autre lieu remarquable</option></select><p class="help">Pour une �dition des Chemins du Patrimoine : la carte du village ou le plan de l'�glise accueille vos rep�res num�rot�s.</p></div>
       <div><label for="mapLabel">Nom du lieu</label><input id="mapLabel" type="text" maxlength="100" placeholder="Ex. Marquixanes"></div>
     </div>
     <div class="map-meta"><span id="stopCount">0 rep�re</span><span>Chaque �tape re�oit son num�ro automatiquement</span></div>
