@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2e3bf">
+<title>Le patrimoine au bout des doigts</title>
+<style>
+:root{--ink:#30251d;--red:#7c2d26;--gold:#c59b4d;--paper:#fff8e8;--aged:#f2e3bf;--blue:#254b65;--muted:#68594b}
+*{box-sizing:border-box}body{margin:0;background:#efe2c7;color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{width:min(100% - 1.2rem,74rem);margin:.7rem auto 2rem}header{text-align:center;padding:1rem .7rem .8rem;border-bottom:2px solid var(--gold)}
+.brand{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;color:var(--red);font:700 .88rem Georgia,serif;letter-spacing:.08em;text-transform:uppercase}.brand-mark{display:grid;place-items:center;width:2.6rem;height:2.6rem;border:2px solid var(--red);border-radius:50%;font-size:1.2rem}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--red);line-height:1.15}h1{font-size:clamp(2rem,5vw,3.55rem);margin:.3rem 0}header p{max-width:51rem;margin:.5rem auto;color:#48392e;font-size:1.06rem}
+.ribbon{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:.8rem 0}.ribbon span{background:var(--aged);border:1px solid var(--red);border-radius:2rem;padding:.32rem .75rem;font-size:.88rem;font-weight:650}
+.toolbar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;justify-content:space-between;margin:1rem 0}.toolbar-group{display:flex;flex-wrap:wrap;gap:.5rem}button,.button{border:1px solid var(--gold);border-radius:.55rem;padding:.62rem .9rem;background:var(--paper);color:var(--ink);min-height:44px;font-weight:650}.primary{background:var(--red);border-color:var(--red);color:white}.quiet{background:transparent}.danger{color:#8c201b;border-color:#bc7e6f}.small{min-height:38px;padding:.4rem .65rem;font-size:.9rem}
+.workspace{display:grid;grid-template-columns:minmax(17rem,.9fr) minmax(0,1.35fr);gap:1rem;align-items:start}.panel{background:var(--paper);border:2px solid var(--red);border-radius:.75rem;box-shadow:inset 0 0 0 3px #c99e4a44;padding:clamp(.85rem,2.4vw,1.3rem)}
+.panel h2{margin:.1rem 0 .75rem;font-size:1.5rem}.route-title{display:grid;gap:.35rem;margin-bottom:.75rem}.route-title input{font:700 1.2rem Georgia,serif;color:var(--red)}label{display:block;font-weight:650;margin:.7rem 0 .25rem}input[type=text],textarea,select{width:100%;border:1px solid #bca989;border-radius:.42rem;padding:.62rem;background:#fffdf7;color:var(--ink)}textarea{min-height:5rem;resize:vertical}.help{font-size:.87rem;color:var(--muted);margin:.3rem 0}.empty{padding:1rem;border:1px dashed var(--gold);border-radius:.55rem;background:#fffaf0;color:var(--muted)}
+.stops{display:grid;gap:.65rem}.stop{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;gap:.65rem;align-items:start;background:#fffdf7;border:1px solid #d5c29e;border-radius:.6rem;padding:.65rem}.num{display:grid;place-items:center;background:var(--red);color:white;width:2.15rem;height:2.15rem;border-radius:50%;font-weight:800}.stop h3{margin:.12rem 0 .2rem;font-size:1.08rem}.stop p{margin:.15rem 0;color:#57493e;font-size:.9rem}.stop-actions{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:flex-end}.thumb{width:4.2rem;height:3.5rem;object-fit:cover;border-radius:.3rem;border:1px solid var(--gold);float:right;margin-left:.5rem}.map-wrap{position:relative;width:100%;min-height:17rem;background:#f5ebd6;border:1px solid var(--gold);border-radius:.5rem;overflow:hidden;touch-action:manipulation}.map-wrap img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}.map-empty{min-height:17rem;display:grid;place-items:center;text-align:center;padding:1rem;color:var(--muted)}.pin{position:absolute;transform:translate(-50%,-50%);width:2rem;height:2rem;padding:0;border:2px solid white;border-radius:50%;background:var(--red);color:white;font-size:.88rem;font-weight:800;box-shadow:0 1px 5px #0008}.pin[aria-current=true]{outline:3px solid var(--gold)}.map-tools{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}.map-meta{display:flex;gap:.45rem;flex-wrap:wrap;margin:.75rem 0}.map-meta span{font-size:.85rem;padding:.2rem .55rem;border-radius:1rem;background:var(--aged)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.15rem .75rem}.form-grid .wide{grid-column:1/-1}.photo-preview{display:block;max-width:100%;max-height:15rem;object-fit:contain;border:1px solid var(--gold);border-radius:.45rem;margin:.45rem 0}.editor{border-top:1px solid var(--gold);margin-top:1rem;padding-top:1rem}.editor[hidden]{display:none}.editor-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}.status{min-height:1.4rem;color:var(--red);font-weight:650;margin:.35rem 0}.share-note{font-size:.88rem;color:var(--muted);margin:.7rem 0 0}.file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+footer{text-align:center;color:#65574b;font-size:.88rem;margin:1.2rem 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.toolbar{align-items:flex-start}.stop{grid-template-columns:2.4rem minmax(0,1fr)}.stop-actions{grid-column:2;justify-content:flex-start}.map-wrap{min-height:13rem}}
+@media print{body{background:white}main{width:100%;margin:0}header{padding:.2rem}.toolbar,.map-tools,.stop-actions,.editor,.share-note,footer button{display:none!important}.workspace{display:block}.panel{box-shadow:none;margin:.5rem 0;break-inside:avoid}.map-wrap{min-height:0;border:0}.map-wrap img{max-height:48vh}.pin{print-color-adjust:exact;-webkit-print-color-adjust:exact}.stop{break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">?</span>Les Chemins du Patrimoine</div>
+  <h1>Le patrimoine au bout des doigts</h1>
+  <p>Et si chaque visite devenait votre propre r�cit ? Photographiez, notez ce qui vous touche, rassemblez vos d�couvertes et composez un parcours � partager.</p>
+  <div class="ribbon" aria-label="Les �tapes de cr�ation"><span>1 � Je d�couvre</span><span>2 � Je raconte</span><span>3 � Je partage</span></div>
+</header>
+<div class="toolbar">
+  <div class="toolbar-group"><button class="primary" id="newStop">+ Ajouter un rep�re</button><button id="printBtn">Imprimer / PDF</button></div>
+  <div class="toolbar-group"><button id="exportBtn">Enregistrer mon parcours</button><button id="importBtn">Ouvrir un parcours</button><button id="shareBtn">Partager</button><input id="importFile" class="file-input" type="file" accept="application/json,.json" aria-label="Choisir un fichier de parcours"></div>
+</div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div class="workspace">
+  <section class="panel" aria-labelledby="routeHeading">
+    <h2 id="routeHeading">Mon parcours de visite</h2>
+    <div class="route-title"><label for="routeName">Le titre de mon souvenir</label><input id="routeName" type="text" maxlength="100" placeholder="Ex. Une matin�e dans le vieux village"></div>
+    <div class="form-grid">
+      <div><label for="placeType">Type de lieu</label><select id="placeType"><option>Village</option><option>�glise</option><option>Mus�e</option><option>Lieu de vacances</option><option>Monument</option><option>Autre lieu remarquable</option></select></div>
+      <div><label for="mapLabel">Nom du lieu</label><input id="mapLabel" type="text" maxlength="100" placeholder="Ex. Marquixanes"></div>
+    </div>
+    <div class="map-meta"><span id="stopCount">0 rep�re</span><span>Chaque �tape re�oit son num�ro automatiquement</span></div>
+    <div class="stops" id="stops" aria-live="polite"></div>
+    <section class="editor" id="editor" hidden aria-labelledby="editorTitle">
+      <h2 id="editorTitle">Ajouter une �tape</h2>
+      <div class="form-grid">
+        <div class="wide"><label for="stopTitle">Ce que j'ai d�couvert</label><input id="stopTitle" type="text" maxlength="120" placeholder="Une porte ancienne, un retable, un belv�d�re."></div>
+        <div class="wide"><label for="photo">Ma photo</label><input id="photo" type="file" accept="image/*" capture="environment"><p class="help">Sur t�l�phone, vous pouvez prendre une photo. Elle reste dans ce parcours.</p><img id="photoPreview" class="photo-preview" alt="Aper�u de la photo" hidden></div>
+        <div class="wide"><label for="myWords">Mon ressenti, mon souvenir</label><textarea id="myWords" maxlength="2500" placeholder="Ce que j'ai vu, ressenti ou envie de retenir."></textarea></div>
+        <div class="wide"><label for="sourceText">Ce que j'ai lu ou entendu</label><textarea id="sourceText" maxlength="2500" placeholder="Texte du panneau, explication du guide, extrait du livret ou de l'audio."></textarea></div>
+        <div class="wide"><label for="extraInfo">Informations � retenir</label><textarea id="extraInfo" maxlength="1500" placeholder="Une date, un nom, une anecdote, une question � approfondir."></textarea></div>
+      </div>
+      <div class="editor-actions"><button class="primary" id="saveStop">Enregistrer cette �tape</button><button id="cancelEdit">Annuler</button></div>
+    </section>
+  </section>
+  <section class="panel" aria-labelledby="mapHeading">
+    <h2 id="mapHeading">Mon plan de lecture</h2>
+    <p class="help">Ajoutez une carte, un plan d'�glise, un sch�ma de mus�e ou une photo du lieu. Touchez ensuite l'image pour placer le rep�re s�lectionn�.</p>
+    <div class="map-tools"><label class="button small" for="mapFile">+ Ajouter le plan ou la carte</label><input id="mapFile" class="file-input" type="file" accept="image/*"><button class="small" id="removeMap" hidden>Retirer le plan</button></div>
+    <div class="map-wrap" id="mapWrap"><div class="map-empty" id="mapEmpty">Votre carte ou votre plan appara�tra ici.<br>Vous pourrez y placer les num�ros de vos �tapes.</div></div>
+    <p class="help" id="mapInstruction">Pour placer un num�ro : s�lectionnez une �tape dans la liste, puis touchez son emplacement sur le plan.</p>
+    <p class="share-note">Votre parcours est conserv� sur cet appareil. Vous pouvez en t�l�charger un fichier, le rouvrir ailleurs ou l'imprimer en PDF pour le partager.</p>
+  </section>
+</div>
+<footer>Une visite, des regards, des souvenirs - Les Chemins Oubli�s du Conflent</footer>
+</main>
+<script>
+(()=>{
+  const STORE="patrimoine-bout-des-doigts-v1";
+  const $=id=>document.getElementById(id);
+  const fresh=()=>({title:"",placeType:"Village",placeName:"",mapImage:"",stops:[]});
+  let data=fresh(), editing=null, draftPhoto="", selected=null;
+  try{const saved=JSON.parse(localStorage.getItem(STORE)||"null");if(saved&&Array.isArray(saved.stops))data={...fresh(),...saved};}catch{}
+  const escapeHtml=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(data));$("status").textContent="Parcours enregistr� sur cet appareil.";}catch{$("status").textContent="Le stockage de cet appareil est plein. Exportez votre parcours pour en garder une copie.";}};
+  const short=s=>String(s||"").trim().slice(0,150);
+  function syncFields(){ $("routeName").value=data.title||"";$("placeType").value=data.placeType||"Village";$("mapLabel").value=data.placeName||""; }
+  function render(){
+    $("stopCount").textContent=`${data.stops.length} ${data.stops.length===1?"rep�re":"rep�res"}`;
+    const host=$("stops");host.replaceChildren();
+    if(!data.stops.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="Votre carnet est encore vide. Ajoutez le premier rep�re de votre visite : une photo, quelques mots, une d�couverte.";host.append(empty);}
+    data.stops.forEach((s,i)=>{
+      const card=document.createElement("article");card.className="stop";card.dataset.id=s.id;
+      const num=document.createElement("div");num.className="num";num.textContent=String(i+1);
+      const body=document.createElement("div");
+      const title=document.createElement("h3");title.textContent=s.title||`�tape ${i+1}`;body.append(title);
+      if(s.photo){const img=document.createElement("img");img.className="thumb";img.src=s.photo;img.alt="Photo du rep�re "+(s.title||i+1);body.append(img);}
+      const note=short(s.words);if(note){const p=document.createElement("p");p.textContent=note;body.append(p);}
+      const acts=document.createElement("div");acts.className="stop-actions";
+      [["Positionner",()=>{selected=s.id;render();$("mapInstruction").textContent=`Touchez le plan pour placer le rep�re ${i+1}.`;$("mapWrap").scrollIntoView({behavior:"smooth",block:"center"});}], ["Modifier",()=>openEditor(s.id)], ["",()=>move(i,-1)], ["",()=>move(i,1)], ["Supprimer",()=>removeStop(s.id)]].forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.className="small"+(label==="Supprimer"?" danger":"");b.textContent=label;b.setAttribute("aria-label",label+" le rep�re "+(i+1));b.onclick=fn;acts.append(b);});
+      card.append(num,body,acts);if(selected===s.id)card.style.borderColor="var(--red)";host.append(card);
+    });
+    renderMap();
+  }
+  function renderMap(){
+    const wrap=$("mapWrap");wrap.querySelectorAll("img.map-image,.pin").forEach(el=>el.remove());
+    $("mapEmpty").hidden=Boolean(data.mapImage);
+    $("removeMap").hidden=!data.mapImage;
+    if(data.mapImage){const im=document.createElement("img");im.className="map-image";im.src=data.mapImage;im.alt=(data.placeName||"Lieu")+" - plan de visite";wrap.prepend(im);}
+    data.stops.forEach((s,i)=>{if(!s.x||!s.y)return;const b=document.createElement("button");b.className="pin";b.type="button";b.style.left=s.x+"%";b.style.top=s.y+"%";b.textContent=String(i+1);b.title=s.title||`Rep�re ${i+1}`;b.setAttribute("aria-label",`Rep�re ${i+1} : ${s.title||"�tape"}`);b.setAttribute("aria-current",String(selected===s.id));b.onclick=e=>{e.stopPropagation();selected=s.id;render();};wrap.append(b);});
+  }
+  function openEditor(id=null){editing=id;draftPhoto=id?(data.stops.find(s=>s.id===id)?.photo||""):"";$("editorTitle").textContent=id?"Modifier cette �tape":"Ajouter une �tape";$("stopTitle").value=id?(data.stops.find(s=>s.id===id)?.title||""):"";$("myWords").value=id?(data.stops.find(s=>s.id===id)?.words||""):"";$("sourceText").value=id?(data.stops.find(s=>s.id===id)?.source||""):"";$("extraInfo").value=id?(data.stops.find(s=>s.id===id)?.info||""):"";$("photo").value="";$("photoPreview").src=draftPhoto;$("photoPreview").hidden=!draftPhoto;$("editor").hidden=false;$("editor").scrollIntoView({behavior:"smooth",block:"center"});$("stopTitle").focus();}
+  function closeEditor(){editing=null;draftPhoto="";$("editor").hidden=true;$("photo").value="";}
+  function saveStop(){const title=$("stopTitle").value.trim();if(!title){$("stopTitle").focus();$("status").textContent="Donnez un nom � cette �tape pour l'enregistrer.";return;}const id=editing||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now()));const old=data.stops.find(s=>s.id===id)||{};const item={...old,id,title,photo:draftPhoto,words:$("myWords").value.trim(),source:$("sourceText").value.trim(),info:$("extraInfo").value.trim(),x:old.x||null,y:old.y||null};if(editing)data.stops=data.stops.map(s=>s.id===id?item:s);else{data.stops.push(item);selected=id;}closeEditor();save();render();}
+  function move(i,delta){const j=i+delta;if(j<0||j>=data.stops.length)return;[data.stops[i],data.stops[j]]=[data.stops[j],data.stops[i]];save();render();}
+  function removeStop(id){const i=data.stops.findIndex(s=>s.id===id);if(i<0)return;data.stops.splice(i,1);if(selected===id)selected=null;save();render();}
+  function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+  function exportJourney(){const file={format:"patrimoine-au-bout-des-doigts",version:1,...data};const safe=(data.title||"mon-parcours").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"mon-parcours";download(safe+".json",JSON.stringify(file),"application/json");$("status").textContent="Votre fichier de parcours est pr�t � �tre enregistr� ou envoy�.";}
+  function importJourney(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.stops))throw 0;data={...fresh(),...d,stops:d.stops.map(s=>({...s,id:s.id||String(Date.now()+Math.random())}))};syncFields();save();render();$("status").textContent="Le parcours a �t� ouvert sur cet appareil.";}catch{$("status").textContent="Ce fichier ne contient pas un parcours reconnu.";}};r.readAsText(file);}
+  $("routeName").addEventListener("input",e=>{data.title=e.target.value;save();});$("placeType").addEventListener("change",e=>{data.placeType=e.target.value;save();});$("mapLabel").addEventListener("input",e=>{data.placeName=e.target.value;save();});
+  $("newStop").onclick=()=>openEditor();$("saveStop").onclick=saveStop;$("cancelEdit").onclick=closeEditor;
+  $("photo").onchange=e=>{const f=e.target.files?.[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{draftPhoto=rd.result;$("photoPreview").src=draftPhoto;$("photoPreview").hidden=false;};rd.readAsDataURL(f);};
+  $("mapFile").onchange=e=>{const f=e.target.files?.[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{data.mapImage=rd.result;save();render();$("status").textContent="Le plan de visite a �t� ajout�.";};rd.readAsDataURL(f);e.target.value="";};
+  $("mapWrap").onclick=e=>{if(!selected){$("status").textContent="Choisissez d'abord une �tape dans la liste pour placer son num�ro.";return;}if(!data.mapImage){$("status").textContent="Ajoutez d'abord une carte ou un plan de visite.";return;}const rect=e.currentTarget.getBoundingClientRect();const s=data.stops.find(x=>x.id===selected);if(!s)return;s.x=Math.max(2,Math.min(98,(e.clientX-rect.left)/rect.width*100));s.y=Math.max(2,Math.min(98,(e.clientY-rect.top)/rect.height*100));save();render();$("status").textContent="Le num�ro a �t� plac� sur le plan.";};
+  $("removeMap").onclick=()=>{data.mapImage="";data.stops.forEach(s=>{s.x=null;s.y=null;});save();render();};$("printBtn").onclick=()=>window.print();$("exportBtn").onclick=exportJourney;$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=e=>{if(e.target.files?.[0])importJourney(e.target.files[0]);e.target.value="";};
+  $("shareBtn").onclick=async()=>{if(!data.stops.length){$("status").textContent="Ajoutez au moins un rep�re avant de partager votre parcours.";return;}const file=new File([JSON.stringify({format:"patrimoine-au-bout-des-doigts",version:1,...data})],"mon-parcours.json",{type:"application/json"});if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){try{await navigator.share({title:data.title||"Mon parcours de visite",text:`Mon parcours ${data.placeName?"� "+data.placeName:"de d�couverte"} cr�� avec Le patrimoine au bout des doigts.`,files:[file]});$("status").textContent="Le partage a �t� transmis � l'application de votre choix.";}catch(e){if(e.name!=="AbortError")$("status").textContent="Le partage n'a pas abouti. Vous pouvez enregistrer le fichier du parcours.";}}else{exportJourney();}};
+  syncFields();render();
+})();
+</script>
+</body>
+</html>
+
