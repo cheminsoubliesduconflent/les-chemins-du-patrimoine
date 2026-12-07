@@ -5,7 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marquixanes, à vous de jouer !</title>
 <style>
-input:not([type=radio]),textarea,select{font:inherit;width:100%;border:1px solid var(--line);border-radius:.4rem;padding:.65rem;background:white}#awardForm label{display:block;border:0;padding:0;margin:.8rem 0 .25rem;min-height:auto;font-weight:650}#awardSection[hidden],#awardResult[hidden]{display:none}.award-request{margin-top:1rem}.privacy-note{font-size:.9rem;color:#65574b}.button-link{display:inline-block;margin:.7rem;padding:.6rem .9rem;background:var(--red);color:white;border-radius:.5rem;text-decoration:none;cursor:pointer}#awardCard{position:relative;width:min(100%,52rem);aspect-ratio:3/2;margin:1rem auto;background:#f5e6bf;border:2px solid #9c2c24;overflow:hidden;text-align:center}#awardCard img{display:block;width:100%;height:100%;object-fit:cover}.award-card-text{position:absolute;inset:0;color:#63251e;font-family:Georgia,serif;text-shadow:0 1px 1px #fff8e6;pointer-events:none}.award-card-header{position:absolute;top:4%;left:8%;right:8%;padding:.4rem .6rem;background:rgba(255,248,232,.78);border-bottom:1px solid #bd8a2e;border-radius:.25rem;text-align:center}.award-card-header p{margin:.05em 0;font-size:clamp(.7rem,1.55vw,1.05rem);font-weight:750;line-height:1.2;letter-spacing:.035em}.award-card-details{position:absolute;right:5%;bottom:6%;width:46%;padding:.55rem .75rem;background:rgba(255,248,232,.91);border:1px solid #bd8a2e;border-radius:.4rem;box-shadow:0 2px 8px #422d1a33;text-align:center;text-shadow:none}.award-card-details p{margin:.18em 0;font-size:clamp(.62rem,1.15vw,.9rem);font-weight:650;line-height:1.22}.award-card-details h3{margin:.12em 0;color:#7c2d26;font-size:clamp(1rem,2.5vw,1.65rem);line-height:1.1}.award-card-details .award-name{font-size:clamp(.95rem,2.1vw,1.4rem);font-style:italic;color:#63251e}.markers button{font-size:.92rem}.markers button[aria-pressed=true]{background:var(--red);color:white}footer .version-note{display:block;margin-top:.15rem;font-size:.78rem;font-style:italic;color:#806e5b}@media(max-width:600px){.award-card-header{top:3%;left:5%;right:5%;padding:.25rem}.award-card-details{right:4%;bottom:5%;width:51%;padding:.35rem}.award-card-details p{font-size:clamp(.54rem,2vw,.72rem)}.award-card-details h3{font-size:clamp(.85rem,3.8vw,1.15rem)}.award-card-details .award-name{font-size:clamp(.78rem,3.2vw,1rem)}}@media print{body{background:white}body *{visibility:hidden!important}#awardCard,#awardCard *{visibility:visible!important}#awardCard{position:absolute;left:0;top:0;width:100%;border:0}.award-card-text{inset:0}}
+input:not([type=radio]),textarea,select{font:inherit;width:100%;border:1px solid var(--line);border-radius:.4rem;padding:.65rem;background:white}#awardForm label{display:block;border:0;padding:0;margin:.8rem 0 .25rem;min-height:auto;font-weight:650}#awardSection[hidden],#awardResult[hidden]{display:none}.award-request{margin-top:1rem}.privacy-note{font-size:.9rem;color:#65574b}.button-link{display:inline-block;margin:.7rem;padding:.6rem .9rem;background:var(--red);color:white;border-radius:.5rem;text-decoration:none;cursor:pointer}#awardCard{position:relative;width:min(100%,52rem);aspect-ratio:3/2;margin:1rem auto;background:#f5e6bf;border:2px solid #9c2c24;overflow:hidden;text-align:center}#awardCard img{display:block;width:100%;height:100%;object-fit:cover}.award-card-text{position:absolute;inset:0;color:#63251e;font-family:Georgia,serif;text-shadow:0 1px 1px #fff8e6;pointer-events:none}.award-card-header{position:absolute;top:4%;left:8%;right:8%;padding:.4rem .6rem;background:rgba(255,248,232,.78);border-bottom:1px solid #bd8a2e;border-radius:.25rem;text-align:center}.award-card-header p{margin:.05em 0;font-size:clamp(.7rem,1.55vw,1.05rem);font-weight:750;line-height:1.2;letter-spacing:.035em}.award-card-details{position:absolute;right:5%;bottom:6%;width:46%;padding:.55rem .75rem;background:rgba(255,248,232,.91);border:1px solid #bd8a2e;border-radius:.4rem;box-shadow:0 2px 8px #422d1a33;text-align:center;text-shadow:none}.award-card-details p{margin:.18em 0;font-size:clamp(.62rem,1.15vw,.9rem);font-weight:650;line-height:1.22}.award-card-details h3{margin:.12em 0;color:#7c2d26;font-size:clamp(1rem,2.5vw,1.65rem);line-height:1.1}.award-card-details .award-name{font-size:clamp(.95rem,2.1vw,1.4rem);font-style:italic;color:#63251e}.markers button{font-size:.92rem}.markers button[aria-pressed=true]{background:var(--red);color:white}
+.quiz-panel{padding:0;overflow:hidden}
+.question-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.8rem 1.15rem;background:linear-gradient(110deg,#742b27,#9a422d);color:#fff9ed}
+.question-head strong{font-family:Georgia,serif;font-size:1.02rem;letter-spacing:.04em}
+.question-head span{font-size:.86rem;font-weight:750;color:#ffe7ae}
+.question-layout{display:grid;grid-template-columns:minmax(12rem,.82fr) minmax(0,1.35fr);gap:1.25rem;padding:clamp(.85rem,3vw,1.4rem)}
+.question-illustration{align-self:start;padding:.7rem;background:#f4e8d0;border:1px solid #c99e4a;border-radius:.65rem;text-align:center}
+.question-illustration svg{display:block;width:100%;height:auto}
+.question-illustration svg[hidden]{display:none}
+#illustrationCaption{margin:.45rem 0 0;color:#6d4a2b;font:italic  .92rem Georgia,serif}
+.question-content h2{margin:.2em 0 .45em}
+.question-prompt{margin:.5rem 0 .9rem;padding:.85rem 1rem;background:#fff2d6;border-left:4px solid #b84232;border-radius:.25rem;font-weight:700;font-size:1.1rem}
+.question-content fieldset{margin:.8rem 0 1rem}
+.question-content legend{font-family:Georgia,serif;color:#6f3029}
+.question-content label{background:#fffdf7;transition:background .15s,border-color .15s}
+.question-content label:has(input:checked){border-color:#9c4a34;background:#f6ead3}
+.question-content label.answer-correct{border:2px solid #39815d;background:#e6f4e8;color:#194d37;font-weight:700}
+.question-content #submit{width:100%;background:#a6313b;border-color:#a6313b;color:white;font-weight:750}
+.question-content #submit:hover:not(:disabled),.next-question:hover{filter:brightness(.93)}
+.question-content #submit:disabled{background:#78635a;border-color:#78635a}
+#details{padding:.15rem .7rem;border-left:2px solid #d5bd8d}
+#details p{font-size:.95rem}
+#source{display:inline-block;margin:.35rem 0 .6rem;font-size:.92rem}
+.feedback-panel{display:flex;gap:.9rem;align-items:flex-start;margin:0 1.25rem 1rem;padding:1rem 1.1rem;border-radius:.65rem;border:1.5px solid #b6cba8;background:#edf5e9;color:#244b39}
+.feedback-panel[hidden]{display:none}
+.feedback-panel.is-wrong{background:#fff0e7;border-color:#d5a28a;color:#762d27}
+.feedback-icon{display:grid;place-items:center;flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:#43835f;color:white;font-weight:900;font-size:1.2rem}
+.feedback-panel.is-wrong .feedback-icon{background:#aa3b32}
+.feedback-copy h3{margin:0 0 .15rem;font:700 1.2rem Georgia,serif}
+.feedback-copy p{margin:.15rem 0;font-weight:650;color:inherit}
+.feedback-copy small{display:block;margin-top:.25rem;line-height:1.35;color:inherit}
+.next-question{display:block;margin:0 1.25rem 1.25rem auto;background:#8b2f2c;border:1px solid #8b2f2c;color:white;font-weight:750}
+.next-question[hidden]{display:none}
+nav button strong{font-family:Georgia,serif}
+@media(max-width:680px){.question-layout{grid-template-columns:1fr;gap:.8rem}.question-illustration{max-width:22rem;width:100%;margin:0 auto}.question-head{align-items:flex-start;flex-direction:column;gap:.2rem}.question-head span{font-size:.8rem}.feedback-panel{margin:.1rem .75rem .8rem}.next-question{margin:0 .75rem .9rem auto}}
+footer .version-note{display:block;margin-top:.15rem;font-size:.78rem;font-style:italic;color:#806e5b}@media(max-width:600px){.award-card-header{top:3%;left:5%;right:5%;padding:.25rem}.award-card-details{right:4%;bottom:5%;width:51%;padding:.35rem}.award-card-details p{font-size:clamp(.54rem,2vw,.72rem)}.award-card-details h3{font-size:clamp(.85rem,3.8vw,1.15rem)}.award-card-details .award-name{font-size:clamp(.78rem,3.2vw,1rem)}}@media print{body{background:white}body *{visibility:hidden!important}#awardCard,#awardCard *{visibility:visible!important}#awardCard{position:absolute;left:0;top:0;width:100%;border:0}.award-card-text{inset:0}}
 :root{color-scheme:light;--ink:#302620;--red:#7c2d26;--line:#d7c5aa;--paper:#fffaf0;--blue:#254b65}
 *{box-sizing:border-box}body{margin:0;background:#f4ead8;color:var(--ink);font:1.04rem/1.55 system-ui,sans-serif}
 main{width:min(100% - 2rem,49rem);margin:2rem auto}header{border-top:5px solid var(--red);padding:1.4rem 0 1rem}
@@ -49,28 +84,72 @@ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:
 <p class="welcome-line">Observez, cherchez dans votre livret, répondez et marquez des points ! Une bonne réponse du premier coup rapporte un point.</p>
 <p class="visually-hidden">Conception : Serge Fabre — © décembre 2026</p>
 </header>
-<section class="phase-sequence" aria-label="Les trois phases du jeu">
-<div class="phase-card"><span class="phase-number">1</span><strong>Le village</strong><small>10 questions à chercher dans le livret</small></div>
-<div class="phase-card"><span class="phase-number">2</span><strong>L’église</strong><small>10 questions après le quiz du village</small></div>
-<div class="phase-card"><span class="phase-number">3</span><strong>Le défi final</strong><small>20/20 : votre carte symbolique</small></div>
+<section class="phase-sequence" aria-label="Les deux visites et la récompense">
+<div class="phase-card"><span class="phase-number">1</span><strong>Visite du village</strong><small>Carte · 5 repères · 10 questions</small></div>
+<div class="phase-card"><span class="phase-number">2</span><strong>Visite de l’église</strong><small>Plan · 5 repères · 10 questions</small></div>
+<div class="phase-card"><span class="phase-number">3</span><strong>Votre récompense</strong><small>20/20 : carte de Passeuse ou Passeur de Mémoire</small></div>
 </section>
 <nav aria-label="Choisir le quiz">
-<button type="button" data-route="village"><strong>Quiz du village</strong><small>10 questions · commencez ici</small></button>
-<button type="button" data-route="eglise" disabled><strong>Quiz de l’église</strong><small>Débloqué après le quiz du village</small></button>
+<button type="button" data-route="village"><strong>Visite du village</strong><small>10 questions · commencez ici</small></button>
+<button type="button" data-route="eglise" disabled><strong>Visite de l’église</strong><small>Débloquée après la visite du village</small></button>
 </nav>
 <p id="progress" aria-live="polite"></p>
 <p id="finalScore" role="status" aria-live="polite"></p>
 <button id="restart" type="button" hidden>Recommencer les deux quiz</button>
 <div class="markers" id="markers" role="group" aria-label="Choisir un repère"></div>
-<article>
-<h2 id="title" tabindex="-1"></h2>
-<details id="details"><summary>Lire le repère</summary><p id="reading"></p></details>
-<a id="source" target="_blank" rel="noopener">Voir le repère illustré sur le site</a>
-<form id="quiz">
-<fieldset><legend id="question"></legend><div id="choices"></div></fieldset>
-<button id="submit" type="button">Valider ma réponse</button>
-</form>
-<p id="feedback" role="status"></p>
+<article class="quiz-panel" aria-labelledby="title">
+  <div class="question-head">
+    <strong id="visitLabel">VISITE DU VILLAGE</strong>
+    <span id="questionCounter">REPÈRE 1 · QUESTION 1/10</span>
+  </div>
+  <div class="question-layout">
+    <aside class="question-illustration" aria-label="Illustration du parcours">
+      <svg id="villageArt" viewBox="0 0 320 230" role="img" aria-label="Carte schématique du village et de ses repères">
+        <rect x="3" y="3" width="314" height="224" rx="18" fill="#f3e5bf" stroke="#c89a42" stroke-width="4"/>
+        <path d="M40 180 C75 165 82 128 112 131 S160 98 184 112 S230 64 278 53" fill="none" stroke="#a43b2c" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 12"/>
+        <path d="M75 61l34-20 36 13 14 31-23 23-43-4-25-18zM173 145l32-20 37 10 14 30-22 26-44-2-22-20z" fill="#d9c596" stroke="#80694a" stroke-width="3"/>
+        <g fill="#8a3028" stroke="#fff9e9" stroke-width="4" font-family="Georgia,serif" font-size="17" font-weight="bold" text-anchor="middle">
+          <circle cx="45" cy="177" r="15"/><text x="45" y="183" fill="white" stroke="none">1</text>
+          <circle cx="103" cy="137" r="15"/><text x="103" y="143" fill="white" stroke="none">2</text>
+          <circle cx="164" cy="111" r="15"/><text x="164" y="117" fill="white" stroke="none">3</text>
+          <circle cx="219" cy="91" r="15"/><text x="219" y="97" fill="white" stroke="none">4</text>
+          <circle cx="277" cy="53" r="15"/><text x="277" y="59" fill="white" stroke="none">5</text>
+        </g>
+      </svg>
+      <svg id="egliseArt" viewBox="0 0 320 230" role="img" aria-label="Plan schématique de l’église et de ses repères" hidden>
+        <rect x="3" y="3" width="314" height="224" rx="18" fill="#f3e5bf" stroke="#c89a42" stroke-width="4"/>
+        <path d="M116 193V78c0-34 20-55 44-55s44 21 44 55v115zM116 117H65v45h51M204 117h51v45h-51" fill="#e1cf9f" stroke="#80694a" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M129 185V80c0-24 13-39 31-39s31 15 31 39v105M81 128h25M214 128h25" fill="none" stroke="#a43b2c" stroke-width="3" stroke-dasharray="5 7"/>
+        <g fill="#8a3028" stroke="#fff9e9" stroke-width="4" font-family="Georgia,serif" font-size="17" font-weight="bold" text-anchor="middle">
+          <circle cx="160" cy="188" r="15"/><text x="160" y="194" fill="white" stroke="none">1</text>
+          <circle cx="160" cy="151" r="15"/><text x="160" y="157" fill="white" stroke="none">2</text>
+          <circle cx="160" cy="114" r="15"/><text x="160" y="120" fill="white" stroke="none">3</text>
+          <circle cx="160" cy="77" r="15"/><text x="160" y="83" fill="white" stroke="none">4</text>
+          <circle cx="160" cy="31" r="15"/><text x="160" y="37" fill="white" stroke="none">5</text>
+        </g>
+      </svg>
+      <p id="illustrationCaption">Carte du village · repère 1</p>
+    </aside>
+    <div class="question-content">
+      <h2 id="title" tabindex="-1"></h2>
+      <p class="question-prompt" id="question"></p>
+      <details id="details"><summary>Lire le repère avant de répondre</summary><p id="reading"></p></details>
+      <a id="source" target="_blank" rel="noopener">Voir le repère illustré sur le site</a>
+      <form id="quiz">
+        <fieldset><legend>Choisissez votre réponse</legend><div id="choices"></div></fieldset>
+        <button id="submit" type="button">Valider ma réponse</button>
+      </form>
+    </div>
+  </div>
+  <section id="feedbackPanel" class="feedback-panel" hidden aria-live="polite">
+    <span id="feedbackIcon" class="feedback-icon" aria-hidden="true">✓</span>
+    <div class="feedback-copy">
+      <h3 id="feedbackHeading"></h3>
+      <p id="feedback" role="status"></p>
+      <small id="feedbackRepere"></small>
+    </div>
+  </section>
+  <button id="nextQuestion" class="next-question" type="button" hidden>Question suivante</button>
 </article>
 <footer>Les Chemins Oubliés du Conflent<span class="version-note">Version bêta 2 · Serge Fabre</span></footer>
 
@@ -119,6 +198,7 @@ const website = 'https://cheminsoubliesduconflent.github.io/les-chemins-du-patri
 const labels = { village: 'du village', eglise: 'de l’église' };
 let route = 'village';
 let selected = 1;
+let activeItemKey = '';
 let solved = new Set();
 let missed = new Set();
 const stateKey = 'marquixanes-quiz-v3';
@@ -159,6 +239,32 @@ function currentItem() {
   const groupItems = items.filter(item => item.key.startsWith(route + '-' + selected + '-'));
   return groupItems.find(item => !solved.has(item.key)) || groupItems[groupItems.length - 1];
 }
+function nextUnsolvedAfter(item) {
+  const list = routeItems(route);
+  const position = list.findIndex(entry => entry.key === item.key);
+  return list.slice(position + 1).find(entry => !solved.has(entry.key))
+    || list.find(entry => !solved.has(entry.key))
+    || null;
+}
+function setNextButtonLabel(item) {
+  const next = nextUnsolvedAfter(item);
+  if (next) {
+    byId('nextQuestion').textContent = next.repere === item.repere ? 'Question suivante' : 'Repère suivant';
+  } else if (route === 'village') {
+    byId('nextQuestion').textContent = 'Commencer la visite de l’église';
+  } else {
+    byId('nextQuestion').textContent = 'Voir mon résultat final';
+  }
+}
+function showAnswerFeedback(item, heading, message, wrong = false) {
+  const panel = byId('feedbackPanel');
+  panel.hidden = false;
+  panel.classList.toggle('is-wrong', wrong);
+  byId('feedbackIcon').textContent = wrong ? '×' : '✓';
+  byId('feedbackHeading').textContent = heading;
+  byId('feedback').textContent = message;
+  byId('feedbackRepere').textContent = 'Repère ' + item.repere + ' · ' + item.title;
+}
 function showProgress() {
   const count = routeItems(route).filter(item => solved.has(item.key)).length;
   const score = routeScore(route);
@@ -166,8 +272,8 @@ function showProgress() {
   for (const button of routeButtons) {
     const locked = button.dataset.route === 'eglise' && !routeDone('village');
     button.disabled = locked;
-    const routeTitle = button.dataset.route === 'village' ? 'Quiz du village' : 'Quiz de l’église';
-    const routeHint = button.dataset.route === 'village' ? '10 questions · commencez ici' : (locked ? 'Débloqué après le quiz du village' : '10 questions · parcours débloqué');
+    const routeTitle = button.dataset.route === 'village' ? 'Visite du village' : 'Visite de l’église';
+    const routeHint = button.dataset.route === 'village' ? '10 questions · 5 repères' : (locked ? 'Débloquée après la visite du village' : '10 questions · 5 repères');
     button.innerHTML = '<strong>' + routeTitle + '</strong><small>' + routeHint + '</small>';
   }
   updateFinalScore();
@@ -189,51 +295,103 @@ function showProgress() {
 function render() {
   if (route === 'eglise' && !routeDone('village')) route = 'village';
   const item = currentItem();
+  if (!item) return;
+  activeItemKey = item.key;
   for (const button of routeButtons) button.setAttribute('aria-pressed', String(button.dataset.route === route));
   showProgress();
+  byId('visitLabel').textContent = route === 'village' ? 'VISITE DU VILLAGE' : 'VISITE DE L’ÉGLISE';
+  const routeIndex = routeItems(route).findIndex(entry => entry.key === item.key) + 1;
+  byId('questionCounter').textContent = 'REPÈRE ' + selected + ' · QUESTION ' + routeIndex + '/10';
+  byId('villageArt').hidden = route !== 'village';
+  byId('egliseArt').hidden = route !== 'eglise';
+  byId('illustrationCaption').textContent = (route === 'village' ? 'Carte du village' : 'Plan de l’église') + ' · repère ' + selected;
   byId('title').textContent = item.title;
   byId('details').open = false;
   byId('reading').textContent = item.reading.replace(/^Repère [^.]+\. /, '');
   byId('source').href = website + '#' + route + '/repere-' + selected;
-  byId('question').textContent = 'Repère ' + selected + ' · question ' + item.questionNumber + '/2 — ' + item.question;
+  byId('question').textContent = item.question;
   const done = solved.has(item.key);
+  const wasMissed = missed.has(item.key);
   byId('choices').replaceChildren(...item.choices.map((choice, index) => {
     const label = document.createElement('label');
     const input = document.createElement('input');
     input.type = 'radio'; input.name = 'answer'; input.value = index; input.required = true;
     input.disabled = done; input.checked = done && index === item.answer;
+    if (index === item.answer && wasMissed) label.classList.add('answer-correct');
     label.append(input, choice);
     return label;
   }));
   byId('submit').disabled = done;
-  byId('feedback').textContent = done ? 'Cette question est réussie.' : '';
+  byId('feedbackPanel').hidden = true;
+  byId('feedbackPanel').classList.remove('is-wrong');
+  byId('nextQuestion').hidden = !done;
+  if (done) {
+    showAnswerFeedback(item, wasMissed ? 'Bonne réponse !' : 'Bravo !',
+      wasMissed ? 'Vous avez terminé cette question. Après votre première erreur, elle ne rapporte pas de point.' : 'Bonne réponse : vous marquez 1 point.');
+    setNextButtonLabel(item);
+  }
 }
-for (const button of routeButtons) button.onclick = () => { route = button.dataset.route; selected = 1; render(); };
+for (const button of routeButtons) {
+  button.onclick = () => { route = button.dataset.route; selected = 1; render(); };
+}
 byId('submit').onclick = () => {
   const chosen = byId('choices').querySelector('input:checked');
-  const item = currentItem();
-  if (!chosen) { byId('feedback').textContent = 'Sélectionnez une réponse, puis cliquez sur « Valider ma réponse ».';
-    return; }
+  const item = items.find(entry => entry.key === activeItemKey);
+  if (!item) return;
+  if (!chosen) {
+    byId('feedbackPanel').hidden = false;
+    byId('feedbackPanel').classList.add('is-wrong');
+    byId('feedbackIcon').textContent = '!';
+    byId('feedbackHeading').textContent = 'Choisissez une réponse';
+    byId('feedback').textContent = 'Sélectionnez une proposition, puis validez votre réponse.';
+    byId('feedbackRepere').textContent = 'Repère ' + item.repere + ' · ' + item.title;
+    return;
+  }
   if (solved.has(item.key)) return;
   if (Number(chosen.value) !== item.answer) {
-    missed.add(item.key); saveState(); showProgress();
-    byId('feedback').textContent = 'Ce n’est pas la bonne réponse. Relisez le repère et réessayez : cette question ne rapportera pas de point.';
+    missed.add(item.key);
+    saveState();
+    showProgress();
+    for (const label of byId('choices').querySelectorAll('label')) {
+      const input = label.querySelector('input');
+      if (Number(input.value) === item.answer) label.classList.add('answer-correct');
+    }
+    showAnswerFeedback(item, 'Désolé, votre réponse est fausse.',
+      'La bonne réponse est : « ' + item.choices[item.answer] + ' ». Cette tentative ne rapporte pas de point. Vous pouvez réessayer pour continuer.',
+      true);
+    byId('nextQuestion').hidden = true;
     return;
   }
   const firstTry = !missed.has(item.key);
-  solved.add(item.key); saveState();
+  solved.add(item.key);
+  saveState();
   for (const input of byId('choices').querySelectorAll('input')) input.disabled = true;
   byId('submit').disabled = true;
-  const count = showProgress();
-  const pointMessage = firstTry ? 'Oui, gagné ! Vous marquez 1 point.' : 'Bonne réponse ! Cette question ne rapporte pas de point, car vous aviez déjà essayé.';
-  const groupDone = items.filter(i => i.key.startsWith(route + '-' + selected + '-')).every(i => solved.has(i.key));
-  byId('feedback').textContent = count === 10
-    ? pointMessage + ' Score final du quiz ' + labels[route] + ' : ' + routeScore(route) + '/10.'
-    : pointMessage + (groupDone ? ' Repère terminé : choisissez un autre repère.' : ' La seconde question de ce repère vous attend.');
+  showProgress();
+  showAnswerFeedback(item, firstTry ? 'Bravo !' : 'Bonne réponse !',
+    firstTry ? 'Bonne réponse : vous marquez 1 point.' : 'Vous avez terminé cette question. Après votre première erreur, elle ne rapporte pas de point.');
+  byId('nextQuestion').hidden = false;
+  setNextButtonLabel(item);
+};
+byId('nextQuestion').onclick = () => {
+  const item = items.find(entry => entry.key === activeItemKey);
+  if (!item) return;
+  const next = nextUnsolvedAfter(item);
+  if (next) {
+    selected = next.repere;
+    render();
+    byId('title').focus();
+    return;
+  }
+  if (route === 'village' && routeDone('village')) {
+    route = 'eglise'; selected = 1; render(); byId('title').focus(); return;
+  }
+  byId('finalScore').scrollIntoView({behavior:'smooth', block:'center'});
 };
 byId('restart').onclick = () => {
   solved.clear(); missed.clear(); saveState(); route = 'village'; selected = 1;
-  byId('feedback').textContent = 'Les deux quiz ont été réinitialisés. Bonne chance pour obtenir 20/20 !';
+  byId('feedbackPanel').hidden = true;
+  byId('nextQuestion').hidden = true;
   byId('awardResult').hidden = true; byId('awardForm').hidden = false;
   render();
 };
