@@ -452,7 +452,8 @@ function render() {
     panel.append(choices,controls,audio);
     if(languageOptions.some(item=>item.text)) {
       const details=node("details");
-      details.append(node("summary","Lire le texte"));
+      details.open = true;
+      details.append(node("summary","Texte intégral"));
       details.append(transcript);
       panel.append(details);
     }
