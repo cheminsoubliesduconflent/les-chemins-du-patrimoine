@@ -180,6 +180,7 @@ header{padding:10px 0}
   <script src="carte-village-interactive.js?v=20261202a"></script>
 <script src="parcours-eglise.js"></script>
 <script src="transcriptions-completes.js"></script>
+<script src="transcriptions-traductions.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -228,6 +229,24 @@ for (const [key, fullFrench] of Object.entries(globalThis.patrimoineCompleteFren
     item.extra?.some(pin => Number(pin.number) === number)
   );
   if (point) point.transcript = fullFrench;
+}
+// Complete les traductions longues dans les trois autres langues.
+for (const [key, voices] of Object.entries(globalThis.patrimoineCompleteTranslations || {})) {
+  const [routeName, rawNumber] = key.split("-");
+  const number = Number(rawNumber);
+  const route = projects[routeName];
+  const point = route?.points?.find(item =>
+    Number(item.number) === number ||
+    item.extra?.some(pin => Number(pin.number) === number)
+  );
+  if (!point) continue;
+  for (const [field, language] of [
+    ["transcriptCa", "ca-ES"],
+    ["transcriptEn", "en-US"],
+    ["transcriptEs", "es-ES"]
+  ]) {
+    if (voices[language]) point[field] = voices[language];
+  }
 }
 const villageImageLinks = {
   1: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-01-vil-high.jpg",
