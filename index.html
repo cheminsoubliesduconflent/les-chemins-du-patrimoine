@@ -248,6 +248,34 @@ for (const [key, voices] of Object.entries(globalThis.patrimoineCompleteTranslat
     if (voices[language]) point[field] = voices[language];
   }
 }
+// Normalise les siècles écrits en chiffres romains pour l'affichage et la lecture vocale.
+const romanCenturyValues = {
+  I:1, II:2, III:3, IV:4, V:5, VI:6, VII:7, VIII:8, IX:9, X:10,
+  XI:11, XII:12, XIII:13, XIV:14, XV:15, XVI:16, XVII:17, XVIII:18,
+  XIX:19, XX:20, XXI:21
+};
+const romanCenturyPattern = "(XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)";
+function normalizeCenturyNumerals(value, language) {
+  let text = String(value || "");
+  const centuryWords = "(?:si[eè]cles?|siglos?|segles?|centur(?:y|ies))";
+  const ordinal = (n) => language === "en-US"
+    ? String(n) + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[n % 10] || "th"))
+    : language === "fr-FR" ? String(n) + "e" : String(n);
+  text = text.replace(new RegExp("\\b" + romanCenturyPattern + "(?:e|er|re)?(?=\\s*" + centuryWords + ")","gi"),
+    (match) => ordinal(romanCenturyValues[match.replace(/(?:e|er|re)$/i,"").toUpperCase()]));
+  text = text.replace(new RegExp("\\b" + centuryWords + "\\s+" + romanCenturyPattern + "\\b","gi"),
+    (match, word, numeral) => word + " " + ordinal(romanCenturyValues[numeral.toUpperCase()]));
+  return text;
+}
+for (const route of Object.values(projects)) {
+  for (const point of route.points || []) {
+    point.text = normalizeCenturyNumerals(point.text, "fr-FR");
+    point.transcript = normalizeCenturyNumerals(point.transcript, "fr-FR");
+    point.transcriptCa = normalizeCenturyNumerals(point.transcriptCa, "ca-ES");
+    point.transcriptEn = normalizeCenturyNumerals(point.transcriptEn, "en-US");
+    point.transcriptEs = normalizeCenturyNumerals(point.transcriptEs, "es-ES");
+  }
+}
 const villageImageLinks = {
   1: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-01-vil-high.jpg",
   2: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-02-vil-high.jpg",
