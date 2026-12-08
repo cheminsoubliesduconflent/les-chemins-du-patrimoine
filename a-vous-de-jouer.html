@@ -13,7 +13,7 @@ input:not([type=radio]),textarea,select{font:inherit;width:100%;border:1px solid
 .question-layout{display:grid;grid-template-columns:minmax(12rem,.82fr) minmax(0,1.35fr);gap:1.25rem;padding:clamp(.85rem,3vw,1.4rem)}
 .question-illustration{align-self:start;padding:.7rem;background:#f4e8d0;border:1px solid #c99e4a;border-radius:.65rem;text-align:center}
 .question-illustration svg{display:block;width:100%;height:auto}
-.question-illustration svg[hidden]{display:none}
+.question-illustration svg[hidden]{display:none} .question-illustration .land-period-scene{width:100%;aspect-ratio:1/1;border-radius:.4rem;background-image:url('les4periodes.jpg');background-size:300% 200%;background-repeat:no-repeat;box-shadow:inset 0 0 0 3px #c99e4a}.question-illustration .land-period-scene[hidden]{display:none}
 #illustrationCaption{margin:.45rem 0 0;color:#6d4a2b;font:italic  .92rem Georgia,serif}
 .question-content h2{margin:.2em 0 .45em}
 .question-prompt{margin:.5rem 0 .9rem;padding:.85rem 1rem;background:#fff2d6;border-left:4px solid #b84232;border-radius:.25rem;font-weight:700;font-size:1.1rem}
@@ -125,20 +125,7 @@ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:
           <circle cx="160" cy="31" r="15"/><text x="160" y="37" fill="white" stroke="none">5</text>
         </g>
       </svg>
-      <svg id="terreArt" viewBox="0 0 320 230" role="img" aria-label="Évocation des cultures et du travail de la terre à Marquixanes" hidden>
-        <rect x="3" y="3" width="314" height="224" rx="18" fill="#f3e5bf" stroke="#c89a42" stroke-width="4"/>
-        <circle cx="250" cy="50" r="22" fill="#e8b848"/>
-        <path d="M25 168Q105 105 165 168T295 150V207H25Z" fill="#9eaa62"/>
-        <path d="M25 188Q95 136 160 188T295 170V207H25Z" fill="#7e8e4c"/>
-        <path d="M25 206Q100 163 164 203T295 188" fill="none" stroke="#a43b2c" stroke-width="5"/>
-        <g fill="#7a5a32"><path d="M75 143v-35m-16 20 16-14 17 10m45 21v-48m-18 25 18-18 18 12m54 23v-35m-14 19 14-13 15 9"/></g>
-        <g fill="#8a3028" stroke="#fff9e9" stroke-width="3" font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="middle">
-          <circle cx="60" cy="182" r="14"/><text x="60" y="188" fill="white" stroke="none">22</text>
-          <circle cx="128" cy="177" r="14"/><text x="128" y="183" fill="white" stroke="none">23</text>
-          <circle cx="195" cy="188" r="14"/><text x="195" y="194" fill="white" stroke="none">24</text>
-          <circle cx="264" cy="175" r="14"/><text x="264" y="181" fill="white" stroke="none">25</text>
-        </g>
-      </svg>
+      <div id="terreArt" class="land-period-scene" role="img" aria-label="Scène agricole du thème 22" hidden></div>
       <p id="illustrationCaption">Carte du village · repère 1</p>
     </aside>
     <div class="question-content">
@@ -320,6 +307,9 @@ function render() {
   byId('villageArt').toggleAttribute('hidden', route !== 'village');
   byId('egliseArt').toggleAttribute('hidden', route !== 'eglise');
   byId('terreArt').toggleAttribute('hidden', route !== 'terre');
+  const scenePositions = {22:'0% 0%',23:'50% 0%',24:'0% 100%',25:'50% 100%'};
+  byId('terreArt').style.backgroundPosition = scenePositions[item.repere] || '0% 0%';
+  byId('terreArt').setAttribute('aria-label', 'Scène agricole du thème ' + item.repere);
   byId('illustrationCaption').textContent = route === 'village' ? 'Carte du village · repère ' + selected : route === 'eglise' ? 'Plan de l’église · repère ' + selected : 'Évocation agricole · thème ' + item.repere;
   byId('title').textContent = item.title;
   byId('details').open = false;
