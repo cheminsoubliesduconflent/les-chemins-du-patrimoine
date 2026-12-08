@@ -179,6 +179,8 @@ header{padding:10px 0}
   <script src="carte-village-map.js?v=20261130"></script>
   <script src="carte-village-interactive.js?v=20261202a"></script>
 <script src="parcours-eglise.js"></script>
+<script src="transcriptions-completes.js"></script>
+<script src="transcriptions-traductions.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -215,6 +217,67 @@ for (const [key,voices] of Object.entries(shortAudioTexts)) {
     point[field] = groupedWithAnotherMarker && point[field]
       ? point[field] + " " + phrase
       : phrase;
+  }
+}
+// Remplace les textes courts par la transcription française complète de chaque repère.
+for (const [key, fullFrench] of Object.entries(globalThis.patrimoineCompleteFrench || {})) {
+  const [routeName, rawNumber] = key.split("-");
+  const number = Number(rawNumber);
+  const route = projects[routeName];
+  const point = route?.points?.find(item =>
+    Number(item.number) === number ||
+    item.extra?.some(pin => Number(pin.number) === number)
+  );
+  if (point) point.transcript = fullFrench;
+}
+// Complete les traductions longues dans les trois autres langues.
+for (const [key, voices] of Object.entries(globalThis.patrimoineCompleteTranslations || {})) {
+  const [routeName, rawNumber] = key.split("-");
+  const number = Number(rawNumber);
+  const route = projects[routeName];
+  const point = route?.points?.find(item =>
+    Number(item.number) === number ||
+    item.extra?.some(pin => Number(pin.number) === number)
+  );
+  if (!point) continue;
+  for (const [field, language] of [
+    ["transcriptCa", "ca-ES"],
+    ["transcriptEn", "en-US"],
+    ["transcriptEs", "es-ES"]
+  ]) {
+    if (voices[language]) point[field] = voices[language];
+  }
+}
+// Normalise les siècles écrits en chiffres romains pour l'affichage et la lecture vocale.
+const romanCenturyValues = {
+  I:1, II:2, III:3, IV:4, V:5, VI:6, VII:7, VIII:8, IX:9, X:10,
+  XI:11, XII:12, XIII:13, XIV:14, XV:15, XVI:16, XVII:17, XVIII:18,
+  XIX:19, XX:20, XXI:21
+};
+const romanCenturyPattern = "(?:XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)";
+function normalizeCenturyNumerals(value, language) {
+  let text = String(value || "");
+  const centuryWords = "(si[eè]cles?|siglos?|segles?|centur(?:y|ies))";
+  const ordinal = (n) => language === "en-US"
+    ? String(n) + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[n % 10] || "th"))
+    : language === "fr-FR" ? String(n) + "e" : String(n);
+  text = text.replace(new RegExp("\\b" + romanCenturyPattern + "(?:e|er|re)?(?=\\s*" + centuryWords + ")","gi"),
+    (match) => ordinal(romanCenturyValues[match.replace(/(?:e|er|re)$/i,"").toUpperCase()]));
+  text = text.replace(new RegExp("\\b" + centuryWords + "\\s+" + romanCenturyPattern + "\\b","gi"),
+    (match) => match.replace(new RegExp(romanCenturyPattern,"i"), roman => ordinal(romanCenturyValues[roman.toUpperCase()])));
+  if (language === "fr-FR") {
+    text = text.replace(new RegExp("\\b" + romanCenturyPattern + "(?:e|er|re)\\b","gi"),
+      (match) => ordinal(romanCenturyValues[match.replace(/(?:e|er|re)$/i,"").toUpperCase()]));
+  }
+  return text;
+}
+for (const route of Object.values(projects)) {
+  for (const point of route.points || []) {
+    point.text = normalizeCenturyNumerals(point.text, "fr-FR");
+    point.transcript = normalizeCenturyNumerals(point.transcript, "fr-FR");
+    point.transcriptCa = normalizeCenturyNumerals(point.transcriptCa, "ca-ES");
+    point.transcriptEn = normalizeCenturyNumerals(point.transcriptEn, "en-US");
+    point.transcriptEs = normalizeCenturyNumerals(point.transcriptEs, "es-ES");
   }
 }
 const villageImageLinks = {
@@ -267,14 +330,11 @@ function speak(text, lang) {
   }
   stopSpeech();
   const voice=preferredVoice(lang);
-  if(!voice) {
-    const label=Object.values(VOICE_LANGUAGES).find(item=>item.tag===lang)?.label||lang;
-    notice("Aucune voix "+label+" n’est disponible sur cet appareil.");
-    return;
-  }
+  const label=Object.values(VOICE_LANGUAGES).find(item=>item.tag===lang)?.label||lang;
   const utterance=new SpeechSynthesisUtterance(text);
   utterance.lang=lang;
-  utterance.voice=voice;
+  if(voice) utterance.voice=voice;
+  else notice("Aucune voix "+label+" installée n’a été détectée. Le navigateur va essayer sa voix par défaut.");
   utterance.onerror=event=>{
     if(!["canceled","interrupted"].includes(event.error)) notice("La lecture vocale a rencontré un problème.");
   };
