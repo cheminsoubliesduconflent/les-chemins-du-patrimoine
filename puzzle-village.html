@@ -158,8 +158,8 @@ article{padding:18px}
     status.textContent='0 / '+total+' pièces assemblées.';
     var indices=[];
     for(var i=0;i<total;i++)indices.push(i);
-    for(var n=0;n<total;n++){
-      var slot=document.createElement('div');
+    for(let n=0;n<total;n++){
+      let slot=document.createElement('div');
       slot.className='slot';
       slot.dataset.index=String(n);
       slot.dataset.number=String(n+1);
