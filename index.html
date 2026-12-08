@@ -265,6 +265,10 @@ function normalizeCenturyNumerals(value, language) {
     (match) => ordinal(romanCenturyValues[match.replace(/(?:e|er|re)$/i,"").toUpperCase()]));
   text = text.replace(new RegExp("\\b" + centuryWords + "\\s+" + romanCenturyPattern + "\\b","gi"),
     (match, word, numeral) => word + " " + ordinal(romanCenturyValues[numeral.toUpperCase()]));
+  if (language === "fr-FR") {
+    text = text.replace(new RegExp("\\b" + romanCenturyPattern + "(?:e|er|re)\\b","gi"),
+      (match) => ordinal(romanCenturyValues[match.replace(/(?:e|er|re)$/i,"").toUpperCase()]));
+  }
   return text;
 }
 for (const route of Object.values(projects)) {
