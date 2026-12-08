@@ -415,7 +415,7 @@ function render() {
     transcript.className="transcript";
     const showTranscript=text=>{
       transcript.replaceChildren();
-      for(const paragraph of String(text||"").split(/\\n\\s*\\n+/).map(value=>value.trim()).filter(Boolean)) {
+      for(const paragraph of String(text||"").split(String.fromCharCode(10).repeat(2)).map(value=>value.trim()).filter(Boolean)) {
         const p=document.createElement("p");
         p.className="content transcript-paragraph";
         p.textContent=paragraph;
