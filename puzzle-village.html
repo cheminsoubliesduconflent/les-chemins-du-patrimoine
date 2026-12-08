@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle découverte — Marquixanes</title>
+<style>
+:root{--rouge:#812f2a;--or:#bd9146;--parchemin:#f7ecd5;--encre:#392f25;--vert:#466a4b}
+*{box-sizing:border-box}
+body{margin:0;background:#eee1c8;color:var(--encre);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(1100px,calc(100% - 28px));margin:24px auto}
+header,article{background:var(--parchemin);border:2px solid var(--rouge);border-radius:16px;box-shadow:0 6px 20px #392f2518}
+header{text-align:center;padding:22px 18px;margin-bottom:16px}
+h1,h2{font-family:Georgia,serif;color:var(--rouge);line-height:1.15}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.1em 0 .35em}
+h2{font-size:1.25rem;margin:.2rem 0 .8rem}
+header p{margin:.25rem auto;max-width:54rem}
+.credit-line{font-style:italic;color:#67594b;font-size:.92rem}
+button{font:inherit;border:1px solid var(--rouge);border-radius:9px;padding:.65rem .95rem;background:#fff9ed;color:var(--rouge);font-weight:700;cursor:pointer}
+button:hover{background:#f4dfb6}
+button:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #244e68;outline-offset:3px}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px;align-items:start}
+article{padding:18px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);aspect-ratio:4/3;width:100%;border:2px solid var(--or);background:#e8d8b8;gap:2px;padding:2px}
+.slot{position:relative;min-width:0;min-height:0;border:1px dashed #9b835f;background:rgba(255,255,255,.28);display:grid;place-items:stretch}
+.slot:before{content:attr(data-number);position:absolute;z-index:2;top:3px;left:4px;color:#705b42;font-size:.72rem;opacity:.65;pointer-events:none}
+.slot.filled:before{display:none}
+.tile{width:100%;height:100%;min-height:0;padding:0;border:1px solid #f8edda;border-radius:0;background-image:url('MQX2007-2(4).JPG');background-repeat:no-repeat;background-size:400% 300%;cursor:grab;touch-action:none}
+.tile:active{cursor:grabbing}
+.tile.selected{outline:3px solid var(--rouge);outline-offset:-3px;z-index:3}
+.tile.locked{cursor:default;border:0}
+.tray{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tray .tile{aspect-ratio:1/1;border:2px solid #fff9ed;box-shadow:0 1px 5px #392f2530}
+.hint{font-size:.92rem;color:#5e5142;margin:.2rem 0 .8rem}
+.status{min-height:2.1em;margin:.75rem 0 0;padding:.45rem .6rem;border-radius:7px;background:#fff9ed;font-weight:650}
+.status.error{color:#8e3029;background:#fff0e9}
+.status.success{color:#234e35;background:#edf5e9}
+.model{position:relative;margin:12px auto 0;max-width:440px}
+.model img{display:block;width:100%;height:auto;border:2px solid var(--or)}
+.watermark{position:absolute;right:8px;bottom:8px;padding:.18rem .4rem;background:#17130eb8;color:white;border-radius:4px;font:600 clamp(.65rem,1.6vw,.9rem) Georgia,serif;text-shadow:0 1px 2px #000}
+[hidden]{display:none!important}
+.completion{margin-top:1rem;padding:.7rem;border:1px solid #91aa88;border-radius:9px;background:#edf5e9;color:#234e35;font-weight:750;text-align:center}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.board{max-width:520px;margin:auto}.tray{max-width:520px;margin:auto}.layout article{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Recomposez Marquixanes !</h1>
+<p>Faites glisser les pièces du village vers leur place sur le plateau. Elles s’aimantent lorsqu’elles sont au bon endroit.</p>
+<p class="credit-line">Un premier essai pour apprendre à assembler un puzzle patrimonial.</p>
+<div class="controls">
+<button id="modelToggle" type="button" aria-expanded="false">Voir l’image modèle</button>
+<button id="mixButton" type="button">Mélanger et recommencer</button>
+</div>
+<div class="model" id="model" hidden>
+<img src="MQX2007-2(4).JPG" alt="Vue panoramique authentique de Marquixanes">
+<span class="watermark">Copyright Serge Fabre 2006</span>
+</div>
+</header>
+
+<div class="layout">
+<article>
+<h2>1. Le plateau</h2>
+<p class="hint">Déposez chaque pièce dans la case où elle s’insère. Vous pouvez aussi cliquer sur une pièce, puis sur sa case.</p>
+<div class="board" id="board" aria-label="Plateau du puzzle de Marquixanes"></div>
+<p class="status" id="status" role="status" aria-live="polite">0 / 12 pièces assemblées.</p>
+<div class="completion" id="completion" hidden>Bravo ! Le village a repris forme. Regardez le clocher et les maisons autour des remparts.</div>
+</article>
+
+<article>
+<h2>2. Les pièces à placer</h2>
+<p class="hint">Choisissez une pièce et cherchez la suite du paysage : le clocher, les toits, la végétation.</p>
+<div class="tray" id="tray" aria-label="Pièces à assembler"></div>
+</article>
+</div>
+</main>
+<script>
+(function(){
+  var cols=4, rows=3, total=cols*rows, selectedId=null, placed=0;
+  var board=document.getElementById('board'), tray=document.getElementById('tray');
+  var status=document.getElementById('status'), completion=document.getElementById('completion');
+  var model=document.getElementById('model'), modelToggle=document.getElementById('modelToggle');
+
+  function makeTile(index){
+    var tile=document.createElement('button');
+    tile.type='button';
+    tile.className='tile';
+    tile.id='piece-'+index;
+    tile.dataset.index=String(index);
+    tile.setAttribute('draggable','true');
+    tile.setAttribute('aria-label','Pièce '+(index+1));
+    var x=index%cols, y=Math.floor(index/cols);
+    tile.style.backgroundPosition=(x/(cols-1)*100)+'% '+(y/(rows-1)*100)+'%';
+    tile.addEventListener('dragstart',function(event){
+      event.dataTransfer.setData('text/plain',tile.id);
+      event.dataTransfer.effectAllowed='move';
+      selectTile(tile);
+    });
+    tile.addEventListener('click',function(){
+      if(tile.disabled)return;
+      if(selectedId===tile.id){tile.classList.remove('selected');selectedId=null;status.textContent='Sélection annulée. Choisissez une pièce.';return;}
+      if(selectedId){var previous=document.getElementById(selectedId);if(previous)previous.classList.remove('selected');}
+      selectTile(tile);
+      status.className='status';
+      status.textContent='Pièce sélectionnée : déposez-la dans une case du plateau.';
+    });
+    return tile;
+  }
+
+  function selectTile(tile){
+    selectedId=tile.id;
+    tile.classList.add('selected');
+  }
+
+  function tryPlace(tileId, slot){
+    var tile=document.getElementById(tileId);
+    if(!tile||tile.disabled||!slot||slot.classList.contains('filled'))return;
+    if(Number(tile.dataset.index)!==Number(slot.dataset.index)){
+      status.className='status error';
+      status.textContent='Pas encore : cette pièce ne prolonge pas l’image à cet endroit. Essayez une autre case.';
+      return;
+    }
+    slot.appendChild(tile);
+    slot.classList.add('filled');
+    tile.classList.remove('selected');
+    tile.classList.add('locked');
+    tile.disabled=true;
+    tile.removeAttribute('draggable');
+    selectedId=null;
+    placed++;
+    status.className='status';
+    status.textContent=placed+' / '+total+' pièces assemblées.';
+    if(placed===total){
+      status.className='status success';
+      status.textContent='Puzzle terminé : '+total+' / '+total+' pièces assemblées !';
+      completion.hidden=false;
+      var credit=document.createElement('span');
+      credit.className='watermark';
+      credit.textContent='Copyright Serge Fabre 2006';
+      board.appendChild(credit);
+    }
+  }
+
+  function shuffle(items){
+    for(var i=items.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=items[i];items[i]=items[j];items[j]=t;}
+    return items;
+  }
+
+  function start(){
+    board.innerHTML='';
+    tray.innerHTML='';
+    selectedId=null;
+    placed=0;
+    completion.hidden=true;
+    status.className='status';
+    status.textContent='0 / '+total+' pièces assemblées.';
+    var indices=[];
+    for(var i=0;i<total;i++)indices.push(i);
+    for(var n=0;n<total;n++){
+      var slot=document.createElement('div');
+      slot.className='slot';
+      slot.dataset.index=String(n);
+      slot.dataset.number=String(n+1);
+      slot.setAttribute('role','button');
+      slot.setAttribute('tabindex','0');
+      slot.setAttribute('aria-label','Case '+(n+1));
+      slot.addEventListener('dragover',function(event){event.preventDefault();event.dataTransfer.dropEffect='move';});
+      slot.addEventListener('drop',function(event){event.preventDefault();tryPlace(event.dataTransfer.getData('text/plain'),slot);});
+      slot.addEventListener('click',function(){if(selectedId)tryPlace(selectedId,slot);});
+      slot.addEventListener('keydown',function(event){if((event.key==='Enter'||event.key===' ')&&selectedId){event.preventDefault();tryPlace(selectedId,slot);}});
+      board.appendChild(slot);
+    }
+    shuffle(indices).forEach(function(index){tray.appendChild(makeTile(index));});
+  }
+
+  modelToggle.addEventListener('click',function(){
+    model.hidden=!model.hidden;
+    modelToggle.setAttribute('aria-expanded',String(!model.hidden));
+    modelToggle.textContent=model.hidden?'Voir l’image modèle':'Masquer l’image modèle';
+  });
+  document.getElementById('mixButton').addEventListener('click',start);
+  start();
+})();
+</script>
+</body>
+</html>
