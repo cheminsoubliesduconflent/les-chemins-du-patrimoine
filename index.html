@@ -179,6 +179,7 @@ header{padding:10px 0}
   <script src="carte-village-map.js?v=20261130"></script>
   <script src="carte-village-interactive.js?v=20261202a"></script>
 <script src="parcours-eglise.js"></script>
+<script src="transcriptions-completes.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -216,6 +217,17 @@ for (const [key,voices] of Object.entries(shortAudioTexts)) {
       ? point[field] + " " + phrase
       : phrase;
   }
+}
+// Remplace les textes courts par la transcription française complète de chaque repère.
+for (const [key, fullFrench] of Object.entries(globalThis.patrimoineCompleteFrench || {})) {
+  const [routeName, rawNumber] = key.split("-");
+  const number = Number(rawNumber);
+  const route = projects[routeName];
+  const point = route?.points?.find(item =>
+    Number(item.number) === number ||
+    item.extra?.some(pin => Number(pin.number) === number)
+  );
+  if (point) point.transcript = fullFrench;
 }
 const villageImageLinks = {
   1: "https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/repere-01-vil-high.jpg",
@@ -267,14 +279,11 @@ function speak(text, lang) {
   }
   stopSpeech();
   const voice=preferredVoice(lang);
-  if(!voice) {
-    const label=Object.values(VOICE_LANGUAGES).find(item=>item.tag===lang)?.label||lang;
-    notice("Aucune voix "+label+" n’est disponible sur cet appareil.");
-    return;
-  }
+  const label=Object.values(VOICE_LANGUAGES).find(item=>item.tag===lang)?.label||lang;
   const utterance=new SpeechSynthesisUtterance(text);
   utterance.lang=lang;
-  utterance.voice=voice;
+  if(voice) utterance.voice=voice;
+  else notice("Aucune voix "+label+" installée n’a été détectée. Le navigateur va essayer sa voix par défaut.");
   utterance.onerror=event=>{
     if(!["canceled","interrupted"].includes(event.error)) notice("La lecture vocale a rencontré un problème.");
   };
