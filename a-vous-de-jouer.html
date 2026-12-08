@@ -221,10 +221,11 @@ function render(){
  byId('question').textContent=item.question;
  const done=solved.has(item.key),wasMissed=missed.has(item.key);
  byId('choices').replaceChildren(...item.choices.map((choice,i)=>{const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name='answer';input.value=i;input.required=true;input.disabled=done;input.checked=done&&i===item.answer;if(i===item.answer&&wasMissed)label.classList.add('answer-correct');label.append(input,choice);return label;}));
- byId('submit').disabled=done;byId('feedbackPanel').hidden=true;byId('feedbackPanel').classList.remove('is-wrong');byId('nextQuestion').hidden=!done;
+ byId('submit').disabled=done;byId('feedbackPanel').hidden=true;byId('feedbackPanel').classList.remove('is-wrong');byId('nextQuestion').hidden=!(done||wasMissed);
  if(done){showAnswerFeedback(item,wasMissed?'Bonne réponse !':'Bravo !',wasMissed?'Vous avez terminé cette question, mais elle ne rapporte pas de point après la première erreur.':'Bonne réponse du premier coup : vous marquez 1 point.');}
+ else if(wasMissed){showAnswerFeedback(item,'Réponse révélée','La bonne réponse est : « '+item.choices[item.answer]+' ». Réessayez pour continuer ou passez à la suite sans le point.',true);}
  const next=nextUnsolvedAfter(item);
- byId('nextQuestion').textContent=next?(next.repere===item.repere?'Question suivante':'Repère suivant'):'Voir mon résultat';
+ byId('nextQuestion').textContent=(!done&&wasMissed)?'Continuer sans le point':(next?(next.repere===item.repere?'Question suivante':'Repère suivant'):'Voir mon résultat');
 }
 function selectRoute(which){route=which;selected=config[which].markers[0].number;byId('awardSection').hidden=true;render();byId('title').focus();}
 for(const b of routeButtons)b.onclick=()=>selectRoute(b.dataset.route);
@@ -236,7 +237,7 @@ byId('submit').onclick=()=>{
   missed.add(item.key);saveState();showProgress();
   for(const l of byId('choices').querySelectorAll('label'))if(Number(l.querySelector('input').value)===item.answer)l.classList.add('answer-correct');
   showAnswerFeedback(item,'Désolé, votre réponse est fausse.','La bonne réponse est : « '+item.choices[item.answer]+' ». Cette question ne rapporte pas de point. Vous pouvez réessayer pour continuer.',true);
-  byId('nextQuestion').hidden=true;return;
+  byId('nextQuestion').textContent='Continuer sans le point';byId('nextQuestion').hidden=false;return;
  }
  const first=!missed.has(item.key);solved.add(item.key);saveState();
  for(const input of byId('choices').querySelectorAll('input'))input.disabled=true;
@@ -246,6 +247,7 @@ byId('submit').onclick=()=>{
 };
 byId('nextQuestion').onclick=()=>{
  const item=items.find(x=>x.key===activeItemKey);if(!item)return;
+ if(!solved.has(item.key)&&missed.has(item.key)){solved.add(item.key);saveState();showProgress();}
  const next=nextUnsolvedAfter(item);
  if(next){selected=next.repere;render();byId('title').focus();return;}
  updateSummary();byId('sectionResult').scrollIntoView({behavior:'smooth',block:'center'});
