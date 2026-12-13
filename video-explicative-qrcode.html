@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vidéo explicative : livret papier, QR code, application et choix des repères des Chemins du Patrimoine à Marquixanes.">
+  <title>Vidéo explicative QR code · Les Chemins du Patrimoine</title>
+  <style>
+    :root{color-scheme:light;--ink:#211d18;--muted:#61584d;--paper:#f7f2e9;--white:#fffdf8;--line:#ded4c2;--accent:#98362b;--green:#253e36}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+    header{background:var(--green);color:white;padding:16px 0}
+    .wrap{width:min(980px,calc(100% - 32px));margin:auto}
+    .brand{color:white;text-decoration:none;font:700 clamp(21px,4vw,30px) Georgia,serif}
+    main{padding:32px 0 42px}
+    .panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,30px)}
+    h1,h2{font-family:Georgia,serif;line-height:1.2}
+    h1{font-size:clamp(28px,5vw,42px);margin:0 0 10px}
+    p{margin:0 0 18px;color:var(--muted)}
+    video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#171410;border-radius:8px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    a.button{display:inline-block;padding:10px 14px;border:1px solid var(--green);border-radius:8px;color:white;background:var(--green);text-decoration:none;font-weight:650}
+    a.secondary{background:transparent;color:var(--green)}
+    a:focus-visible{outline:3px solid #a66527;outline-offset:3px}
+    footer{padding:14px 0;border-top:1px solid var(--line);color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="brand" href="./index.html">Les Chemins du Patrimoine · Marquixanes</a></div></header>
+  <main class="wrap">
+    <section class="panel" aria-labelledby="titre-video">
+      <h1 id="titre-video">Le livret, le QR code et le choix des repères</h1>
+      <p>Cette vidéo présente la complémentarité du livret papier et de l’application : scannez le QR code de la carte patrimoniale, puis choisissez un repère sur la carte du village ou le plan de visite de l’église.</p>
+      <video controls playsinline preload="none" aria-label="Vidéo explicative des Chemins du Patrimoine">
+        <source src="https://github.com/cheminsoubliesduconflent/les-chemins-du-patrimoine/releases/latest/download/video-explicative-qrcode.mp4" type="video/mp4">
+        Votre navigateur ne peut pas lire cette vidéo MP4.
+      </video>
+      <div class="actions">
+        <a class="button" href="./index.html">Retour à l’application</a>
+        <a class="button secondary" href="https://github.com/cheminsoubliesduconflent/les-chemins-du-patrimoine/releases/latest/download/video-explicative-qrcode.mp4">Télécharger la vidéo MP4</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 Les Chemins Oubliés du Conflent</div></footer>
+</body>
+</html>
