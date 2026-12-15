@@ -1,32 +1,25 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vidéo Quiz · Les Chemins du Patrimoine</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f7f2e9;color:#211d18;font:16px/1.55 system-ui,sans-serif}header{background:#253e36;padding:16px}header a{color:white;text-decoration:none;font:700 25px Georgia,serif}.wrap{max-width:980px;margin:auto}main{padding:24px 16px}.panel{background:#fffdf8;border:1px solid #ded4c2;border-radius:14px;padding:clamp(16px,4vw,30px)}h1{font:700 clamp(28px,5vw,42px)/1.2 Georgia,serif;margin:0 0 10px}p{color:#61584d}video{display:block;width:100%;aspect-ratio:16/9;background:#171410;border-radius:8px}button,.button{display:inline-block;padding:10px 14px;border:1px solid #253e36;border-radius:8px;background:#253e36;color:white;text-decoration:none;font:inherit;cursor:pointer}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.secondary{background:transparent;color:#253e36}[hidden]{display:none!important}
-</style></head><body>
-<header><div class="wrap"><a href="./index.html">Les Chemins du Patrimoine · Marquixanes</a></div></header>
-<main class="wrap"><section class="panel"><h1>Vidéo Quiz · À vous de jouer !</h1>
-<p>Découvrez les trois quiz consacrés au village, au travail de la terre et à l’église Sainte-Eulalie et Sainte-Julie.</p>
-<video id="player" controls playsinline preload="none" aria-label="Vidéo de présentation des quiz"></video>
-<div class="actions"><button id="load">Charger la vidéo</button><a id="download" class="button secondary" download="video-avousdejouer.mp4" hidden>Télécharger la vidéo</a></div>
-<p id="status" role="status">La vidéo sera chargée à votre demande.</p>
-<div class="actions"><a class="button" href="./a-vous-de-jouer.html">À vous de jouer</a><a class="button secondary" href="./index.html">Retour à l’accueil</a></div>
-</section></main>
+<title>Vidéo Quiz</title>
+<style>html,body{margin:0;width:100%;height:100%;background:#000;color:#fff;font:16px system-ui,sans-serif}body{display:grid;place-items:center}video{width:100%;height:100%;max-height:100vh;object-fit:contain}#status{position:absolute;text-align:center;padding:16px}button{font:inherit;padding:10px 18px}[hidden]{display:none!important}</style>
+</head><body>
+<video id="player" controls playsinline hidden aria-label="Vidéo Quiz"></video>
+<div id="status" role="status">Chargement de la vidéo…</div>
 <script>
-const button=document.getElementById('load'), status=document.getElementById('status'), player=document.getElementById('player');
-button.addEventListener('click',async()=>{
- button.disabled=true;
+const player=document.getElementById('player'), status=document.getElementById('status');
+async function loadVideo(){
  try{
   const parts=[];
   for(let i=1;i<=3;i++){
-   status.textContent='Chargement de la vidéo : partie '+i+' sur 3…';
+   status.textContent='Chargement de la vidéo : '+i+'/3';
    const response=await fetch('./video-avousdejouer.part'+i);
    if(!response.ok) throw new Error('Chargement impossible');
    parts.push(await response.blob());
   }
-  const url=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
-  player.src=url;const download=document.getElementById('download');download.href=url;download.hidden=false;
-  button.hidden=true;status.textContent='Vidéo prête. Appuyez sur Lecture.';
- }catch(error){status.textContent='Le chargement a échoué. Vérifiez votre connexion et réessayez.';button.disabled=false;}
-});
+  player.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+  player.hidden=false;status.hidden=true;
+  player.play().catch(()=>{});
+ }catch(e){status.textContent='Impossible de charger la vidéo. ';const retry=document.createElement('button');retry.textContent='Réessayer';retry.onclick=()=>loadVideo();status.append(retry);}
+}
+loadVideo();
 </script></body></html>
