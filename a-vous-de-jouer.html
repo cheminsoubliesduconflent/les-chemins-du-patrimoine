@@ -88,7 +88,7 @@ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:
 <img class="quiz-cover" src="Quiz%20sur%20parchemin%20avec%20portrait%20s%C3%A9pia.png" alt="À vous de jouer ! Les livrets du village et de l’église">
 <h1 class="visually-hidden">À vous de jouer !</h1>
 <p class="purpose">Trois quiz pour découvrir Marquixanes : l’histoire du village, le travail de la terre et l’art sacré de l’église Sainte-Eulalie–Sainte-Julie.</p>
-<p class="welcome-line"><strong>Devenez Chevalier ou Chevalière de l’Ordre des Passeurs de Mémoire !</strong><br>Chaque quiz est indépendant. Répondez aux deux questions de chaque repère ou période. Trois propositions, un point si vous trouvez du premier coup. Le parcours conseillé : village, travail de la terre, puis église. Un sans-faute dans chaque quiz vous décerne une distinction. Réunissez les trois pour obtenir le titre de Grand Chevalier : <strong>78 points sur 78</strong>.</p>
+<p class="welcome-line"><strong>Devenez Chevalier ou Chevalière de l’Ordre des Passeurs de Mémoire !</strong><br>Chaque quiz est indépendant. Répondez aux deux questions de chaque repère ou période. Trois propositions, un point si vous trouvez du premier coup. Le parcours conseillé : village, travail de la terre, puis église. Vos réponses sont conservées sur cet appareil : un quiz déjà réussi n’est pas à recommencer pour poursuivre. Un sans-faute dans chaque quiz vous décerne une distinction. Réunissez les trois pour obtenir le titre de Grand Chevalier : <strong>78 points sur 78</strong>.</p>
 <p class="visually-hidden">Conception : Serge Fabre — © décembre 2026</p>
 </header>
 <section class="phase-sequence" aria-label="Choisir un quiz">
@@ -102,6 +102,7 @@ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:
 <h2 id="resultHeading"></h2><p id="resultText"></p>
 <button id="makeAward" type="button">Créer ma carte souvenir</button>
 <button id="grandAward" type="button" hidden>Créer ma carte de Grand Chevalier</button>
+<button id="continueRoute" type="button" hidden>Continuer vers le quiz suivant</button>
 <p id="nextSuggestion"></p>
 </section>
 <section id="awardSection" hidden aria-labelledby="awardHeading">
@@ -159,6 +160,7 @@ const config={
  terre:{label:'TRAVAIL DE LA TERRE DEPUIS LE XIIe SIÈCLE',count:8,markers:[22,23,24,25].map((n,i)=>({number:n,source:n,label:'Période '+(i+1)})),art:'les4periodes-parchemin.png',caption:'Les quatre périodes du travail de la terre',sourcePath:n=>'village/repere-'+n,rank:'Chevalier ou Chevalière du travail de la terre'},
  eglise:{label:'VISITE DE L’ÉGLISE',count:28,markers:[...Array(14)].map((_,i)=>({number:i+1,source:i+1,label:'Repère '+(i+1)})),art:'assets-eglise-plan.jpeg',caption:'Plan de visite de l’église',sourcePath:n=>'eglise/repere-'+n,rank:'Chevalier ou Chevalière de l’art sacré de l’église Sainte-Eulalie'}
 };
+const routeOrder=['village','terre','eglise'];
 let route='',selected=1,activeItemKey='',solved=new Set(),missed=new Set(),awardRoute='';
 const stateKey='marquixanes-quiz-v3';
 try{const saved=JSON.parse(localStorage.getItem(stateKey)||'{}');solved=new Set(saved.solved||[]);missed=new Set(saved.missed||[]);}catch{}
@@ -172,17 +174,23 @@ function totalDone(){return ['village','terre','eglise'].every(routeDone);}
 function grandEarned(){return ['village','terre','eglise'].every(routePerfect);}
 function updateSummary(){
  const done=route?routeDone(route):false;
- byId('finalScore').textContent='Scores : village '+routeScore('village')+'/42 · travail de la terre '+routeScore('terre')+'/8 · église '+routeScore('eglise')+'/28 · total '+totalScore()+'/78'+(grandEarned()?' — Grand Chevalier ou Grande Chevalière obtenu(e) !':'');
+ byId('continueRoute').hidden=true;
  if(!route||!done){byId('sectionResult').hidden=true;return;}
- const score=routeScore(route),perfect=routePerfect(route),c=config[route];
+ const score=routeScore(route),perfect=routePerfect(route),allPerfect=grandEarned(),c=config[route];
  byId('sectionResult').hidden=false;
- byId('resultHeading').textContent=perfect?'Félicitations ! Défi réussi à 100 %':'Quiz terminé : '+score+'/'+c.count;
- byId('resultText').textContent=perfect?'Vous obtenez le titre de '+c.rank+' de l’Ordre des Passeurs de Mémoire des Chemins du Patrimoine.':'Votre carte souvenir affichera votre résultat. Pour obtenir le titre, recommencez ce quiz et réalisez un sans-faute.';
+ byId('resultHeading').textContent=allPerfect?'Trois quiz réussis !':perfect?'Félicitations ! Distinction obtenue':'Quiz terminé : '+score+'/'+c.count;
+ byId('resultText').textContent=allPerfect?'Les trois quiz sont réussis sans faute. Vous obtenez le titre de Grand Chevalier ou Grande Chevalière.':perfect?'Vous obtenez le titre de '+c.rank+' de l’Ordre des Passeurs de Mémoire des Chemins du Patrimoine. Votre réussite est conservée : vous pouvez poursuivre sans recommencer ce quiz.':'Votre carte souvenir affichera votre résultat. Pour obtenir le titre, recommencez ce quiz et réalisez un sans-faute. Les résultats des autres quiz restent conservés.';
  byId('makeAward').textContent=perfect?'Créer ma carte de distinction':'Créer ma carte souvenir';
- byId('grandAward').hidden=!grandEarned();
- let next=route==='village'?'terre':route==='terre'?'eglise':'village';
- byId('nextSuggestion').textContent=routePerfect(route)?'Parcours conseillé ensuite : '+config[next].label.toLocaleLowerCase()+'. Chaque quiz peut aussi être joué séparément.':'Vous pouvez recommencer ce quiz ou choisir librement une autre visite.';
- byId('restartRoute').hidden=false;
+ byId('grandAward').hidden=!allPerfect;
+ const nextRoute=routeOrder.find(r=>!routePerfect(r));
+ if(perfect&&nextRoute){
+  byId('continueRoute').hidden=false;
+  byId('continueRoute').textContent='Continuer vers le quiz « '+config[nextRoute].label.toLocaleLowerCase()+' »';
+  byId('continueRoute').dataset.nextRoute=nextRoute;
+ }
+ byId('nextSuggestion').textContent=allPerfect?'Le parcours complet est réussi : votre titre de Grand Chevalier ou Grande Chevalière est acquis.':perfect?'Votre distinction est conservée. Le quiz suivant reprend à votre dernière réponse enregistrée.':'Vous pouvez recommencer ce quiz pour tenter le sans-faute, ou choisir un autre quiz. Les résultats déjà obtenus restent conservés.';
+ byId('restartRoute').hidden=!done||perfect;
+ byId('restartRoute').textContent='Recommencer ce quiz pour tenter le sans-faute';
 }
 function currentItem(){const group=routeItems(route).filter(x=>x.repere===selected);return group.find(x=>!solved.has(x.key))||group[group.length-1];}
 function nextUnsolvedAfter(item){const list=routeItems(route),pos=list.findIndex(x=>x.key===item.key);return list.slice(pos+1).find(x=>!solved.has(x.key))||list.find(x=>!solved.has(x.key))||null;}
@@ -201,7 +209,7 @@ function showProgress(){
   b.onclick=()=>{selected=marker.number;render();byId('title').focus();};buttons.push(b);
  }
  byId('markers').replaceChildren(...buttons);
- byId('restartRoute').hidden=done===0;
+ byId('restartRoute').hidden=done===0||routePerfect(route);
  updateSummary();
 }
 function render(){
@@ -228,6 +236,7 @@ function render(){
  byId('nextQuestion').textContent=(!done&&wasMissed)?'Continuer sans le point':(next?(next.repere===item.repere?'Question suivante':'Repère suivant'):'Voir mon résultat');
 }
 function selectRoute(which){route=which;selected=config[which].markers[0].number;byId('awardSection').hidden=true;render();byId('title').focus();}
+byId('continueRoute').onclick=()=>{const next=byId('continueRoute').dataset.nextRoute;if(next&&config[next])selectRoute(next);};
 for(const b of routeButtons)b.onclick=()=>selectRoute(b.dataset.route);
 byId('submit').onclick=()=>{
  const chosen=byId('choices').querySelector('input:checked'),item=items.find(x=>x.key===activeItemKey);if(!item)return;
@@ -253,6 +262,7 @@ byId('nextQuestion').onclick=()=>{
  updateSummary();byId('sectionResult').scrollIntoView({behavior:'smooth',block:'center'});
 };
 byId('restartRoute').onclick=()=>{
+ if(!window.confirm('Effacer les réponses enregistrées pour ce quiz et repartir à zéro ? Les résultats des autres quiz ne seront pas modifiés.'))return;
  const keys=new Set(routeItems(route).map(x=>x.key));
  solved=new Set([...solved].filter(k=>!keys.has(k)));missed=new Set([...missed].filter(k=>!keys.has(k)));
  saveState();byId('awardSection').hidden=true;render();byId('title').focus();
