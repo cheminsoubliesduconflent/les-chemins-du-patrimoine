@@ -542,8 +542,10 @@ route(false);
 <script id="brandSeasonalGreeting2027">
 (function(){
   "use strict";
+  const firstDay=new Date(2026,11,20);
+  const lastDay=new Date(2027,0,16);
   const now=new Date();
-  if(now<new Date(2026,11,20)||now>=new Date(2027,0,16))return;
+  if(now<firstDay||now>=lastDay)return;
   const stage=document.getElementById("brandSeasonalStage");
   const image=document.getElementById("brandSeasonalImage");
   if(!stage||!image)return;
@@ -552,22 +554,36 @@ route(false);
   const cardSrc="https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/cartepostale2006sf-high.webp";
   const crecheSrc="https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/invitation-la-cr-che-de-marquixanes-2-high.png";
   function load(src){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=src;});}
-  Promise.all([load(cardSrc),load(crecheSrc)]).then(ready=>{
-    if(!ready[0]||!ready[1])return;
+  function showCard(){
     image.src=cardSrc;
     image.alt="Carte de vœux de Marquixanes : Joyeuses fêtes et meilleurs vœux pour 2027";
+    stage.classList.remove("brand-creche");
     stage.classList.add("brand-card");
-    window.setTimeout(()=>{
-      image.src=crecheSrc;
-      image.alt="Crèche de Marquixanes";
-      stage.classList.remove("brand-card");
-      stage.classList.add("brand-creche");
-    },3200);
-    window.setTimeout(()=>{
-      image.src=originalSrc;
-      image.alt=originalAlt;
-      stage.classList.remove("brand-card","brand-creche");
-    },6100);
+  }
+  function showCreche(){
+    image.src=crecheSrc;
+    image.alt="Crèche de Marquixanes";
+    stage.classList.remove("brand-card");
+    stage.classList.add("brand-creche");
+  }
+  function restoreLogo(){
+    image.src=originalSrc;
+    image.alt=originalAlt;
+    stage.classList.remove("brand-card","brand-creche");
+  }
+  Promise.all([load(cardSrc),load(crecheSrc)]).then(ready=>{
+    if(!ready[0]||!ready[1])return;
+    showCard();
+    function alternate(){
+      if(new Date()>=lastDay){restoreLogo();return;}
+      showCreche();
+      window.setTimeout(()=>{
+        if(new Date()>=lastDay){restoreLogo();return;}
+        showCard();
+        window.setTimeout(alternate,3200);
+      },2800);
+    }
+    window.setTimeout(alternate,3200);
   });
 })();
 </script>
