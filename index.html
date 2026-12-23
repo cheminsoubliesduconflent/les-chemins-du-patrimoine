@@ -544,7 +544,7 @@ route(false);
     <h2 id="holidayGreetingTitle" class="holiday-title">Joyeuses fêtes et meilleurs vœux pour 2027</h2>
     <section id="holidayCardScene2027" class="holiday-scene is-active" aria-label="Carte de vœux">
       <div class="holiday-image-wrap">
-        <img class="holiday-image" src="assets-fetes/cartepostale2006SF.webp" alt="Carte de vœux : Marquixanes sous la neige, joyeuses fêtes et meilleurs vœux pour 2027">
+        <img class="holiday-image" src="https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/cartepostale2006sf-high.webp" alt="Carte de vœux : Marquixanes sous la neige, joyeuses fêtes et meilleurs vœux pour 2027">
         <div class="holiday-lights" aria-hidden="true">
           <span class="holiday-light"></span><span class="holiday-light"></span><span class="holiday-light"></span><span class="holiday-light"></span>
           <span class="holiday-light"></span><span class="holiday-light"></span><span class="holiday-light"></span><span class="holiday-light"></span>
@@ -554,7 +554,7 @@ route(false);
     </section>
     <section id="holidayCrecheScene2027" class="holiday-scene" aria-label="Crèche animée">
       <div class="holiday-image-wrap">
-        <img class="holiday-image" src="assets-fetes/Invitation%20%C3%A0%20la%20cr%C3%A8che%20de%20Marquixanes%282%29.gif" alt="La crèche animée de Marquixanes">
+        <img class="holiday-image" src="https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/invitation-la-cr-che-de-marquixanes-2-high.png" alt="La crèche animée de Marquixanes">
       </div>
       <p class="holiday-caption">La crèche de Marquixanes vous accueille.</p>
     </section>
@@ -568,8 +568,8 @@ route(false);
   const now=new Date();
   if(now<firstDay||now>=lastDay)return;
   try{if(sessionStorage.getItem("holidayGreeting2027Seen")==="1")return;}catch(_){}
-  const cardSrc="assets-fetes/cartepostale2006SF.webp";
-  const crecheSrc="assets-fetes/Invitation%20%C3%A0%20la%20cr%C3%A8che%20de%20Marquixanes%282%29.gif";
+  const cardSrc="https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/cartepostale2006sf-high.webp";
+  const crecheSrc="https://primary.jwwb.nl/public/m/g/d/temp-rqyuqnceuawbwgplyoju/invitation-la-cr-che-de-marquixanes-2-high.png";
   function canLoad(src){
     return new Promise(resolve=>{
       const image=new Image();
