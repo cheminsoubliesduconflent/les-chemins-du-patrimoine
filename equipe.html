@@ -16,7 +16,7 @@ header{background:var(--green);color:white;padding:16px 0}
 .brand{font:700 clamp(19px,3vw,27px)/1.2 Georgia,serif;text-decoration:none}
 .back{color:white;text-decoration:none;border:1px solid #a5b6ab;border-radius:8px;padding:7px 11px}
 main{padding:28px 0 34px}
-h1{font:700 clamp(30px,5vw,46px)/1.12 Georgia,serif;text-align:center;margin:0 0 22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 figure{margin:0;padding:12px;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .image{position:relative;line-height:0}
@@ -31,7 +31,7 @@ footer a{color:var(--accent);font-weight:650}
 <body>
 <header><div class="bar"><a class="brand" href="index.html">Les Chemins du Patrimoine</a><a class="back" href="index.html">Retour à l’accueil</a></div></header>
 <main>
-<h1>Bureau et Conseil d’administration</h1>
+<h1 class="sr-only">Bureau et Conseil d’administration</h1>
 <section class="portraits" aria-label="Bureau et Conseil d’administration de l’association">
 <figure><div class="image"><img src="notre%20equipe%20trombi.webp" alt="Les quatre membres du Bureau de l’association"><h2 class="image-title">BUREAU</h2></div></figure>
 <figure><div class="image"><img src="DIAPO2-Eqipe.webp" alt="Les huit membres du Conseil d’administration"><h2 class="image-title">CONSEIL D’ADMINISTRATION</h2></div></figure>
