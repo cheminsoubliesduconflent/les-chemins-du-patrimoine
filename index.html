@@ -516,5 +516,91 @@ function route(scroll) {
 window.addEventListener("hashchange",()=>route(true));
 route(false);
 </script>
+
+<style id="holidayGreeting2027">
+  .holiday-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:rgba(19,31,25,.88)}
+  .holiday-panel{position:relative;width:min(960px,100%);max-height:calc(100vh - 36px);overflow:auto;padding:clamp(12px,2.4vw,24px);background:#f7f2e9;border:5px double #b58b54;border-radius:12px;box-shadow:0 12px 48px #0008;text-align:center}
+  .holiday-title{margin:0 42px 10px 0;color:#253e36;font:700 clamp(22px,4vw,34px)/1.2 Georgia,serif}
+  .holiday-skip{position:absolute;top:10px;right:10px;z-index:3;border:0;border-radius:999px;background:#253e36;color:#fff;padding:9px 14px;font:700 14px/1.2 system-ui,sans-serif;cursor:pointer}
+  .holiday-skip:focus-visible{outline:3px solid #98362b;outline-offset:3px}
+  .holiday-scene{display:none}
+  .holiday-scene.is-active{display:block;animation:holidayFadeIn .5s ease both}
+  .holiday-image-wrap{position:relative;display:grid;place-items:center;min-height:180px}
+  .holiday-image{display:block;max-width:100%;width:auto;height:auto;max-height:min(65vh,680px);object-fit:contain;border-radius:5px;box-shadow:0 4px 18px #211d1830}
+  .holiday-caption{margin:10px 0 0;color:#4f493f;font:600 16px/1.4 system-ui,sans-serif}
+  .holiday-lights{position:absolute;left:8%;right:8%;top:3%;z-index:2;display:flex;justify-content:space-around;pointer-events:none}
+  .holiday-light{width:clamp(9px,1.3vw,15px);height:clamp(9px,1.3vw,15px);border:1px solid #fff9;border-radius:50%;box-shadow:0 0 8px 3px currentColor;animation:holidayTwinkle .85s ease-in-out infinite alternate}
+  .holiday-light:nth-child(4n+1){color:#e6c65c;background:#ffe88a}
+  .holiday-light:nth-child(4n+2){color:#ad352c;background:#ff7468;animation-delay:.2s}
+  .holiday-light:nth-child(4n+3){color:#33775b;background:#7ce6a0;animation-delay:.4s}
+  .holiday-light:nth-child(4n){color:#6388c5;background:#92c4ff;animation-delay:.6s}
+  @keyframes holidayTwinkle{from{opacity:.42;transform:scale(.75)}to{opacity:1;transform:scale(1.2)}}
+  @keyframes holidayFadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+  @media(prefers-reduced-motion:reduce){.holiday-scene.is-active{animation:none}.holiday-light{animation:none}}
+</style>
+<div id="holidayGreeting2027" class="holiday-overlay" role="dialog" aria-modal="true" aria-labelledby="holidayGreetingTitle" hidden>
+  <div class="holiday-panel">
+    <button id="holidaySkip2027" class="holiday-skip" type="button">Passer l’animation</button>
+    <h2 id="holidayGreetingTitle" class="holiday-title">Joyeuses fêtes et meilleurs vœux pour 2027</h2>
+    <section id="holidayCardScene2027" class="holiday-scene is-active" aria-label="Carte de vœux">
+      <div class="holiday-image-wrap">
+        <img class="holiday-image" src="assets-fetes/cartepostale2006SF.webp" alt="Carte de vœux : Marquixanes sous la neige, joyeuses fêtes et meilleurs vœux pour 2027">
+        <div class="holiday-lights" aria-hidden="true">
+          <span class="holiday-light"></span><span class="holiday-light"></span><span class="holiday-light"></span><span class="holiday-light"></span>
+          <span class="holiday-light"></span><span class="holiday-light"></span><span class="holiday-light"></span><span class="holiday-light"></span>
+        </div>
+      </div>
+      <p class="holiday-caption">Marquixanes vous souhaite de belles fêtes.</p>
+    </section>
+    <section id="holidayCrecheScene2027" class="holiday-scene" aria-label="Crèche animée">
+      <div class="holiday-image-wrap">
+        <img class="holiday-image" src="assets-fetes/Invitation%20%C3%A0%20la%20cr%C3%A8che%20de%20Marquixanes%282%29.gif" alt="La crèche animée de Marquixanes">
+      </div>
+      <p class="holiday-caption">La crèche de Marquixanes vous accueille.</p>
+    </section>
+  </div>
+</div>
+<script id="holidayGreeting2027Script">
+(function(){
+  "use strict";
+  const firstDay=new Date(2026,11,20,0,0,0);
+  const lastDay=new Date(2027,0,16,0,0,0);
+  const now=new Date();
+  if(now<firstDay||now>=lastDay)return;
+  try{if(sessionStorage.getItem("holidayGreeting2027Seen")==="1")return;}catch(_){}
+  const cardSrc="assets-fetes/cartepostale2006SF.webp";
+  const crecheSrc="assets-fetes/Invitation%20%C3%A0%20la%20cr%C3%A8che%20de%20Marquixanes%282%29.gif";
+  function canLoad(src){
+    return new Promise(resolve=>{
+      const image=new Image();
+      image.onload=()=>resolve(true);
+      image.onerror=()=>resolve(false);
+      image.src=src;
+    });
+  }
+  Promise.all([canLoad(cardSrc),canLoad(crecheSrc)]).then(ready=>{
+    if(!ready[0]||!ready[1])return;
+    const overlay=document.getElementById("holidayGreeting2027");
+    const card=document.getElementById("holidayCardScene2027");
+    const creche=document.getElementById("holidayCrecheScene2027");
+    const skip=document.getElementById("holidaySkip2027");
+    if(!overlay||!card||!creche||!skip)return;
+    try{sessionStorage.setItem("holidayGreeting2027Seen","1");}catch(_){}
+    overlay.hidden=false;
+    skip.focus();
+    const next=setTimeout(()=>{
+      card.classList.remove("is-active");
+      creche.classList.add("is-active");
+    },3500);
+    const finish=setTimeout(close,7200);
+    function close(){
+      clearTimeout(next);
+      clearTimeout(finish);
+      overlay.hidden=true;
+    }
+    skip.addEventListener("click",close,{once:true});
+  });
+})();
+</script>
 </body>
 </html>
